@@ -1,7 +1,5 @@
 # Welcome to the open-register-design-tool wiki!
 
-a work in progress....
-
 [[images/ordt_xform_pic.png]]
 ## Overview
 
