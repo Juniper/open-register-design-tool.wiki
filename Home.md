@@ -2,6 +2,7 @@
 
 a work in progress....
 
+[[images/ordt_xform_pic.tiff]]
 ## Overview
 
 Ordt is a tool for automation of IC register definition and documentation. It currently supports 2 input formats:
