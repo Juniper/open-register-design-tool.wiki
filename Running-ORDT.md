@@ -1,15 +1,14 @@
-TBD...
+Download Ordt.jar from the release area or create a runnable jar from source.
 
-Download Ordt.jar
-Ordt requires Java version 1.7 or higher.  
+Running **ordt** requires Java version 1.7 or higher.  
 
 ## Command Syntax
 
-Commands below assume alias **ordt** is created for **java -jar Ordt.jar**
+Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 
-**Usage (ordt with no args):** FIXME!
+**Usage:**
 
-     Ordt (version 151006.01) usage: ordt [options] <input_rdl_or_jspec_file>
+     Open Register Design Tool (version 160616.02) usage: ordt [options] <input_rdl_or_jspec_file>
      Options:
         -parms <input_parms_filename>
             <input_parms_filename> will be used to set ordt control parameters. The -parms
@@ -27,7 +26,7 @@ Commands below assume alias **ordt** is created for **java -jar Ordt.jar**
         -uvmregs <filename>
             <filename> will be created containing UVM register classes
         -uvmregspkg <filename>
-            <filename> will be created containing package of jrdl extended UVM classes
+            <filename> will be created containing package of ordt extended UVM classes
         -xml <filename>
             <filename> will be created containing xml output
 
