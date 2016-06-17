@@ -105,11 +105,15 @@ For example, the code below with 3 interrupt registers (all 3 intr input signals
 
 * external interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE)** where currently allowed values of type are:
 
-      DEFAULT – parallel data read/write interface
-      BBV5_16 – interface to pio version 5 backbone root module supporting 16b data rings
-      SRAM – simplified interface supporting only a single data width and contiguous addresses
-      SERIAL8_Dn – 8bit serial data interface
-      RING16_ Dn – 16bit serial ring interface
+**DEFAULT** – parallel data read/write interface
+
+**BBV5_16** – interface to pio version 5 backbone root module supporting 16b data rings
+
+**SRAM** – simplified interface supporting only a single data width and contiguous addresses
+
+**SERIAL8_D**n – 8bit serial data interface
+
+**RING16_D**n – 16bit serial ring interface
 
 The following table shows a comparison of external interface type features:
-FIXME! - add table pic
+[[images/ordt_ext_type_table.png]]
