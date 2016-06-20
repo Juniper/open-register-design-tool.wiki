@@ -1,64 +1,77 @@
-Ordt provides a mechanism to pass in parameters to specify various code generation options (eg, base address of a block in context of the chip).  Use of the _–parms_ command line option will specify an input file containing parameters to be used for code generation.   Multiple parameter files can be read using the –parms command line option multiple times.  In addition, parameters can be specified in-line in an rdl input file by enclosing in **<PARMS>**, **</PARMS>** tags.  An example parameters file is shown below (includes an example of each parameter).
+Ordt provides a mechanism to pass in parameters to specify various code generation options (eg, base address of a block in context of the chip).  Use of the _–parms_ command line option will specify an input file containing parameters to be used for code generation.   Multiple parameter files can be read using the _–parms_ command line option multiple times.  In addition, parameters can be specified in-line in an rdl input file by enclosing in **\<PARMS\>**, **\</PARMS\>** tags.  An example parameters file is shown below (shows an example of each parameter, but all are optional).
 
-**FIXME**
-// global parameters
-global {
-	min_data_size = 32       		// base reg size
-	base_address = 0x00000   		// block base address
-	use_js_address_alignment = true 	// align per jspec rules
-	suppress_alignment_warnings = true   // inhibit address alignment messages
-	default_base_map_name = "zt"   	// default address map name 
-}
- 	
-// jspec input parameters
-input jspec {
-root_regset_is_addrmap = false   // root component will made an addrmap?
-	root_is_external_decode = true   // root=true becomes external_decode?	process_typedef = "hoc"          // process this typedef 
-}
-
-// rdl input parameters  
-input rdl {
-	process_component = " zt_fabio_switch_sopcf0"   // process this component
-}
-
-// systemverilog output parameters
-output systemverilog {
-	leaf_address_size = 40           // leaf address bits
-	root_decoder_interface = leaf    // decoder interface (default|leaf|serial8)
-	base_addr_is_parameter = false   // add base address parameter to top module
-	module_tag = "_version1"         // tag to be added to generated module names
-use_gated_logic_clock = true     // use separate gated clock for registers
-	block_select_mode = external     // how is block select generated
-	export_start_end = true          // create addr_start, addr_end outputs?
-	always_generate_iwrap = false   	// always create interface wrapper module
-	suppress_no_reset_warnings = true   // inhibit field no reset defined messages
-	generate_child_addrmaps = true   // generate rtl for child address maps
-}
-
-// jspec output parameters
-output jspec {
-	root_regset_is_instanced = true  // instance the root?
-	add_js_include = "include_file.js"  // add this include to jspec
-}
-
-// uvmregs output parameters
-output uvmregs {
-	is_mem_threshold = 512   // model as uvm_mem if reps exceed threshold
-}
-
-// rdl output parameters  
-output rdl {
-	root_component_is_instanced = false  // instance the root addrmap/regset? 
-	output_jspec_attributes = true       // use attribute definitions from jspec
-}
-
-// reglist output parameters
-output reglist {
-	display_external_regs = true  	// include external regs in output?
-	show_reg_type = false          	// show int/ext type for each reg?
-	match_instance = "obuf"         	// show only regs with matching names
-	show_fields = true              	// show field info for each reg
-}
+      // global parameters
+      global {
+      	min_data_size = 32          // base reg size
+      	base_address = 0x80000000   // block base address
+      	use_js_address_alignment = true      // align per jspec reg array and register_set rules
+      	suppress_alignment_warnings = true   // inhibit register/regfile base address alignment messages
+      	default_base_map_name = "zz"   // default address map name (replaces 'default_name' in cases where no addrmap is specified)
+      	allow_unordered_addresses = true    // attempt to correct order of elements defined in non-descending order
+      }
+      
+      // jspec input parameters
+      input jspec {
+      	root_regset_is_addrmap = true         // root component will be created as an addrmap rather than a regfile/regset (not if typedef)
+      	process_typedef = "typedef_name"     // process this typedef 
+      }
+      
+      // rdl input parameters  
+      input rdl {
+      	process_component = "comp_name"     // process this component
+        resolve_reg_category = true         // try to determine category from rdl properties if not specified
+      }
+      
+      // systemverilog output parameters
+      output systemverilog {
+      	leaf_address_size = 40              // leaf address bits
+        root_decoder_interface = ring16     // default | leaf | serial8 | ring16
+      	base_addr_is_parameter = false      // base address parameter will be added to top module
+      	module_tag = "_version1"            // tag to be added to generated module names
+      	use_gated_logic_clock = false       // use separate gated clock for registers
+      	block_select_mode = always          // how is block select generated (internal | external | always)
+      	export_start_end = true             // create addr_start, addr_end outputs for this decoder
+      	always_generate_iwrap = false       // create int wrapper mod even if none specified in rdl
+      	suppress_no_reset_warnings = true   // inhibit field no reset messages
+      	generate_child_addrmaps = false     // generate child address maps
+      	ring16_inter_node_delay = 2         // delay stages to be added between generated ring16 decoders
+      	bbv5_timeout_input = true           // add input port(s) for bb root interface timeout
+      	include_default_coverage = true     // include default cover points in rtl
+      }
+      
+      // jspec output parameters
+      output jspec {
+      	root_regset_is_instanced = true   // instance the root or make it a typedef?
+      	add_js_include = "/dir/foo.bar"   // add an include for this file in jspec output 
+      }
+      
+      // rdl output parameters  
+      output rdl {
+      	root_component_is_instanced = true   // instance the root addrmap/regset or make it a comp definition (not if multi-typedef)?
+      	output_jspec_attributes = true       // pass attribute definitions from jspec input as-is
+      	no_root_enum_defs = true             // do not output any enum components defined at root level
+      }
+      
+      // reglist output parameters
+      output reglist {
+      	display_external_regs = true      // include external regs in output?
+      	show_reg_type = true              // show int/ext type for each reg?
+      	match_instance = "inst_name"      // show only regs with matching instance names
+      	show_fields = true                // show field info for each reg
+      }
+      
+      // uvmregs output parameters
+      output uvmregs {
+      	is_mem_threshold = 512                 // make replicated regs uvm_mem if reps greater-equal to threshold
+      	suppress_no_category_warnings = true   // inhibit reg has no category messages
+      	include_address_coverage = true        // include address coverage in model
+      	max_reg_coverage_bins = 64             // limit address coverage bins for replicated regs
+      }
+      
+      annotate {
+        set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
+        set_field_property cppmod_prune = "true" instances "field_name" // set parameter on all matching fields
+      }
 
 ## Global parameters
 **min_data_size** (type=int, default=32):  minimum register width of this block in bits.  Defines the minimum register size and minimum sized read/write transaction possible from the leaf.
@@ -73,8 +86,6 @@ suppress_alignment_warnings (type= boolean, default=false):  inhibit register/re
 ## Jspec input parameters
 **root_regset_is_addrmap** (type=boolean, default=false): if true, the root jspec register_set being read will be considered to be an rdl addrmap, rather than a regfile.  This parameter will be ignored if multiple process_typedef parameters are specified.
 
-**root_is_external_decode** (type=boolean, default=false): if true, root=true jspec property assignments will be converted to the jrdl external_decode property for the specified component.  This will cause jrdl decoder address checks to be inhibited and will result in the external_decode keyword being added to instance statements in generated rdl.  As the root keyword has been deprecated in the latest jspec version, it is likely this parameter will also be deprecated/modified in future jrdl versions. 
-
 **process_typedef** (type=string, default=null): Jrdl assumes an instanced root level in jspec input files by default.  If only specific typedefs are needed from the input jspec file, this parameter will indicate a root level typedef to be processed by ordt.  Multiple process_typedef statements can be provided to convert several jspec typedefs to rdl.  Use of multiple process_typedef parameters is not intended for generation of jrdl output types other than rdl.
 
 ## Rdl input parameters
@@ -84,8 +95,6 @@ suppress_alignment_warnings (type= boolean, default=false):  inhibit register/re
 **leaf_address_size** (type=int, default=40): number of bits in the address sent from leaf to rdl generated Verilog
 
 **root_decoder_interface** (type=(default|leaf|serial8), default=leaf):  specifies the pio interface of the generated root decoder module.  By default, the generated interface connects to a version 5 pio leaf module.  The default mode generates a generic read/write interface that is compatible with the external(DEFAULT) interface that can be specified on a parent decoder.  The serial8 mode generates a narrow 8bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder.  
-
-**root_has_leaf_interface** (type=boolean, default=true):  If true, sets the root decoder interface to leaf.  This parameter is DEPRECATED – use the root_decoder_interface property. 
 
 **base_addr_is_parameter** (type=boolean, default=false): if true, a parameter controlling block base address will be added to leaf-interfacing root modules. 
    
@@ -105,8 +114,6 @@ suppress_alignment_warnings (type= boolean, default=false):  inhibit register/re
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef. 
-
-**external_decode_is_root** (type=boolean, default=true): if true, regfiles tagged as external_decode will have root=true property assignment added to jspec output. 
 
 **add_js_include** (type=string, default=null): if specified, a #include of the given file will be added to jspec output. Multiple add_js_includes are allowed.
 
