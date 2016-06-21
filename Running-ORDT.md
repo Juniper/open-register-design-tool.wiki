@@ -1,4 +1,4 @@
-Download Ordt.jar from the release area or create a runnable jar from source.
+Download Ordt.jar from the [release area](https://github.com/Juniper/open-register-design-tool/releases) or create a runnable jar from source.
 
 Running **ordt** requires Java version 1.7 or higher.  
 
