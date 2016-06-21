@@ -15,4 +15,4 @@ The tool can generate several outputs from SystemRDL or JSpec, including:
 * XML and text file register descriptions
 * SystemRDL and JSpec (conversion)
 
-Easiest way to get started with ordt is to download a runnable jar from the release area ([[running ordt|Running-ORDT]]).
+Easiest way to get started with ordt is to download a runnable jar from the [release area](https://github.com/Juniper/open-register-design-tool/releases) (see [[running ordt|Running-ORDT]] for more info).
