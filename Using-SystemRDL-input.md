@@ -114,7 +114,7 @@ For example, the code below with 3 interrupt registers (all 3 intr input signals
 ---
 ###### use_new_interface and use_interface properties added
 
-The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  <name>_pio\_iwrap_ module.
+The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
 
 ---
 ###### satoutput property added
@@ -147,12 +147,13 @@ The following table shows a comparison of external interface type features:
 ---
 ###### simple verilog logic expressions supported for signals
 
-Ordt allows use of simple verilog expressions when assigning user defined signals.
+Ordt allows use of simple verilog expressions (containing & | ^ ~) when assigning user defined signals.
 For example:
 
         signal {} intr1_cntl;                // define a new control signal
         signal {} intr1_user_enable;         // define a new input
-        intr1_cntl = intr1 & intr1_enable ;  // assign the control using internal state and input
+        // now assign the control using internal state and input...
+        intr1_cntl = intr1 & intr1_user_enable;  
 
 Note that user defined signals are also included in any sv interface wrapper for their defined hierarchy. 
 Also beware that use of user signals to define logic in this way will not be carried to tool outputs such as uvm model. 
@@ -160,4 +161,4 @@ Also beware that use of user signals to define logic in this way will not be car
 ---
 ###### %instance in names and descriptions
 
-Use of the string '%instance' in test names/descriptions will be converted to the current instance name
+Use of the string '%instance' in test names/descriptions will be converted to the current instance name.
