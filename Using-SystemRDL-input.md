@@ -59,13 +59,13 @@ For example, the following code sets **nonsticky** **intr** properties on regist
 
 For example,
 
-     addrmap ea_fi {
-         ea_fi_common com @0x0;
-         ea_fi_stats stats @0x2000;
-         ea_fi_inp inp @0x100000;
-         ea_fi_rdr rdr @0x300000;
-         ea_fi_psv psv @0x400000;
-     } ea_fi;    // <--- need an instanced addrmap at root for RTL generation
+     addrmap a_map {
+         a_regfile_common com @0x0;
+         a_regfile_stats stats @0x2000;
+         a_regfile_inp inp @0x100000;
+         a_regfile_rdr rdr @0x300000;
+         a_regfile_psv psv @0x400000;
+     } root_map_name;    // <--- need an instanced addrmap at root for RTL generation
 
 ---
 ###### Single backslash escapes supported
