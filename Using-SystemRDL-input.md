@@ -115,6 +115,7 @@ For example, the code below with 3 interrupt registers (all 3 intr input signals
 ###### use_new_interface and use_interface properties added
 
 The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
+[[images/ordt_iwrap.png]]
 
 ---
 ###### satoutput property added
