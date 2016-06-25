@@ -34,6 +34,9 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 **Create register rtl and uvm model from rdl input:**
 > ordt -systemverilog rtlout.sv –uvmregs uvmout.sv –uvmregspkg uvmpkg.sv simple.rdl
 
+**Create register rtl from rdl input using a parameter file:**
+> ordt -systemverilog rtlout.sv –parms ordt.parms simple.rdl
+
 **Convert jspec to rdl:**
 > ordt -rdl rdlout.rdl simple.js
 
