@@ -54,19 +54,19 @@ The uvmreg_is_mem property can be used to designate a replicated register as a u
 -- is_mem
 Large replicated register arrays can be modeled as a uvm_reg_mem with virtual regs (uvm_vreg) to conserve memory 
 This is only for reg model - has no correlation to physical memory 
-\*staged methods - poor mans mirror
---
+   
+staged methods - poor mans mirror
 
--- test control:
+
+test control:
 Field test control properties are accessible via model :
 rdl dontcompare property -> sets volatile bit in uvm field_rdl
 hw writeable fields -> sets volatile bit in uvm field_rdl
 Register test control properties are accessible via model:
 	rdl donttest and dontcompare properties -> available in uvm_reg_rdl
-	rdl category property -> available in uvm_reg_rdl
-UVM address coverpoints:
-UVM_CVR_ADDR_MAP coverpoints added to model if include_address_coverage control parameter is specified
---
+	rdl category property - available in uvm_reg_rdl
+UVM address coverpoints:   
+UVM_CVR_ADDR_MAP coverpoints added to model if include_address_coverage control parameter is specified   
 
 Interrupts in the UVM model
 
