@@ -1,47 +1,66 @@
-TBD...
-
 ###SystemVerilog output structure
 
 Ordt generates a module named <name>_pio for each addrmap specified in RDL.   Within <name>_pio two submodules are created: <name>_jrdl_decode and  <name>_jrdl_logic which contain the address decode and register logic, respectively.   
 [[images/ordt_sv_blocks.png]]
 
-Nested addrmaps will result in cascaded <name>_pio modules.
+Nested addrmaps will result in cascaded <name>_pio modules.  See TBD...
 
-If use_interface or use_new_interface properties are specified in rdl, a systemverilog wrapper module <name>_pio_iwrap will be created to provide interface encapsulated IO.   
+If **use_interface** or **use_new_interface** properties are specified in rdl, a systemverilog wrapper module <name>_pio_iwrap will be created to provide interface encapsulated IO.   
 [[images/ordt_iwrap.png]]
-
+   
+---
 ###SystemVerilog processor IO
 
-Ordt generates the following module IO.
+Ordt generates the following decoder module IO that will be driven by processor logic.  Four processor interface forms are currently supported: default, leaf, ring16, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
 
-External register IO (type=DEFAULT): Generated on addrmap instances with root_decoder_interface = default and external(DEFAULT) address regions.
+#### Default processor interface
+The default interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = default**.
+   
 [[images/ordt_default_io_table.png]]
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(DEFAULT)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a default processor interface._
 
-Primary processor IO: Generated for the root addrmap instance with root_decoder_interface = leaf
+
+#### Leaf processor interface
+The leaf interface type provides N bit parallel data buses for read/write transfer.  Specify using **root_decoder_interface = leaf**.  
+   
 [[images/ordt_leaf_io_table.png]]
 
-IO type is shown for external register interface on driving module.  IO types will be inverted on child addrmap module interfaces using default.
 
-External register IO (type=SERIAL8_Dn): Generated on addrmap instances with root_decoder_interface = serial8 and external(SERIAL8_Dn) address regions.
+#### 8 bit serial interface
+The serial8 interface type provides a 8 bit data buses for read/write transfer.  Specify using **root_decoder_interface = serial8**.  
+   
 [[images/ordt_serial8_io_table.png]]
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(SERIAL8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a serial8 processor interface._
 
-IO type is shown for external register interface on driving module.  IO types will be inverted on child addrmap module interfaces using serial8.
 
-External register IO (type=RING16_Dn): Generated on addrmap instances with root_decoder_interface = ring16 and external(RING16_Dn) address regions.
+#### 16 bit ring interface
+The ring16 interface type provides a 16 bit data buses for read/write transfer.  Specify using **root_decoder_interface = ring16**.  
+   
 [[images/ordt_ring16_io_table.png]]
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING16_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
-IO type is shown for external register interface on driving module.  IO types will be inverted on child addrmap module interfaces using ring16.
+   
+---
+###SystemVerilog internal logic IO
 
-###SystemVerilog internal IO
-
-Interrupt and halt IO: 
-[[images/ordt_intr_io_table.png]]
-
-Register field IO: 
+Ordt generates the following logic module IO for passing register and field information to user RTL.  All of the following signals are optional and depend on the SystemRDL properties specified.
+   
+   
+#### Register field IO: 
+   
 [[images/ordt_field_io_table.png]]
-
-Counter field IO: 
+   
+   
+#### Interrupt and halt IO:
+    
+[[images/ordt_intr_io_table.png]]
+   
+   
+#### Counter field IO:
+    
 [[images/ordt_count_io_table.png]]
-
-Bitwise field IO: 
+   
+   
+#### Bitwise field IO:
+    
 [[images/ordt_bit_io_table.png]]
