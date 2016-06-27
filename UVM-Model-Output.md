@@ -1,28 +1,19 @@
+Ordt will generate a UVM register abstraction layer model (uvm_reg) from a register definition input if the **-uvmregs** parameter is included in the ordt command. An output file containing design-specific block, and register class definitions will be created and will reference a systemverilog package of design-independent classes derived from uvm_reg base classes.  The design-independent package can be optionally generated using the **–uvmregspkg** parameter. 
+
+####UVM model derived classes
+
+Ordt creates a number of uvm_reg derived classes.  The following design-independent uvm classes are generated and included in the ordt package:
+
+* **uvm_reg_block_rdl** extends **uvm_reg_block**   
+* **uvm_reg_rdl** extends **uvm_reg**   
+* **uvm_reg_field_rdl** extends **uvm_reg_field**   
+* **uvm_reg_field_rdl_counter** extends **uvm_reg_field_rdl**   
+* **uvm_reg_field_rdl_interrupt** extends **uvm_reg_field_rdl**   
+* **uvm_vreg_rdl** extends **uvm_vreg**   
+
+Design dependent register and block (register_set/regfile) classes extend the **uvm_reg_rdl** and **uvm_reg_block_rdl**, respectively
+
 TBD...
-
-Ordt will generate uvm ral classes corresponding to the specified register definitions. 
- 
-Leverages industry standard UVM RAL features:   
--predictor keeps non-volatile registers (fields really) sync'ed with DUT   
--predicts 24 common field access types    
--ability to add custom types   
--supports register interactions with callbacks (e.g. write reg A to clear reg B)   
-
-Uvm model derived classes
-
-Ordt creates a number of uvm_reg derived classes.   If uvm output is being generated using the –uvmregs parameter, a file containing ordt model classes can optionally be generated via the –uvmregspkg parameter (output in the package file is independent of the input file specified). 
-
-Ordt UVM model extends uvm_reg classes:   
--uvm_reg_block_rdl extends uvm_reg_block   
--uvm_reg_rdl extends uvm_reg   
--uvm_reg_field_rdl extends uvm_reg_field   
--uvm_reg_field_rdl_counter extends uvm_reg_field_rdl   
--uvm_reg_field_rdl_interrupt extends uvm_reg_field_rdl   
--uvm_vreg_rdl extends uvm_vreg   
-
-Design Independent class definitons in uvm_reg_jrdl_pkg package
-
-Design dependent register and block(register_set) classes extend uvm_reg_rdl and uvm_reg_block_rdl, respectively
 
 Uvm model field methods
 
