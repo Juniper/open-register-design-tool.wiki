@@ -9,6 +9,6 @@
   
 **Ordt Outputs**
 - [[SystemVerilog Output]]  
-- [[UVM_REG Model Output]]  
+- [[UVM Model Output]]  
 - [[SystemRDL Output]]  
 - [[JSpec Output]]  
