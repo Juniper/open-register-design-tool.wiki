@@ -1,1 +1,3 @@
 TBD...
+
+Ordt will generate SystemRDL output from a jspec input file.  The generated rdl is limited to the subset of features available in jspec and is intended to assist in translation of existing jspec to rdl.
