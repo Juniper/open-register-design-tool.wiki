@@ -1,4 +1,4 @@
-# Welcome to the open-register-design-tool wiki!
+# open register design tool
 
 [[images/ordt_xform_pic.png]]
 ## Overview
