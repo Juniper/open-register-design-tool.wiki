@@ -4,7 +4,7 @@ Ordt will generate a UVM register abstraction layer model (uvm_reg) from a regis
 
 Ordt creates a number of uvm_reg derived classes.  The following design-independent uvm classes are generated and included in the ordt package:
 
-* **uvm_reg_block_rdl** extends **uvm_reg_block**   
+* [[uvm_reg_block_rdl|uvm_reg_block_rdl methods]] extends **uvm_reg_block**   
 * **uvm_reg_rdl** extends **uvm_reg**   
 * **uvm_reg_field_rdl** extends **uvm_reg_field**   
 * **uvm_reg_field_rdl_counter** extends **uvm_reg_field_rdl**   
