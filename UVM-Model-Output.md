@@ -5,68 +5,56 @@ Ordt will generate a UVM register abstraction layer model (uvm_reg) from a regis
 Ordt creates a number of uvm_reg derived classes.  The following design-independent uvm classes are generated and included in the ordt package:
 
 * [[uvm_reg_block_rdl|uvm_reg_block_rdl methods]] extends **uvm_reg_block**   
-* **uvm_reg_rdl** extends **uvm_reg**   
-* **uvm_reg_field_rdl** extends **uvm_reg_field**   
-* **uvm_reg_field_rdl_counter** extends **uvm_reg_field_rdl**   
-* **uvm_reg_field_rdl_interrupt** extends **uvm_reg_field_rdl**   
-* **uvm_vreg_rdl** extends **uvm_vreg**   
+* [[uvm_reg_rdl|uvm_reg_rdl methods]] extends **uvm_reg**   
+* [[uvm_vreg_rdl|uvm_vreg_rdl methods]] extends **uvm_vreg**   
+* [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]] extends **uvm_reg_field**   
+* [[uvm_reg_field_rdl_counter|uvm_reg_field_rdl_counter methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
+* [[uvm_reg_field_rdl_interrupt|uvm_reg_field_rdl_interrupt methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
 
-Design dependent register and block (register_set/regfile) classes extend the **uvm_reg_rdl** and **uvm_reg_block_rdl**, respectively
+In addition, design dependent classes are generated for registers and register sets:
 
-TBD...
+* Design specific register classes extend **uvm_reg_rdl**
+* Design specific block (register set/regfile/addrmap) classes extend **uvm_reg_block_rdl**
 
-Uvm model field methods
+####Field methods in the UVM model
 
-Ordt generates several field classes derived from uvm_reg_field that contain properties specified in the rdl input.   This allows verification benches to access the model info for automated testing of these field types.  If ordt generates the register rtl in addition to the uvm model, backdoor paths to registers and register I/O nets (eg counter increment signals) will be accessible in the model.   Note that the hw paths in the uvm model assume the auto-generated RTL IO names are not overridden by the rdl (eg, through use of user-defined signals). 
+Ordt generates several field classes derived from **uvm_reg_field** that contain properties specified in the rdl input.   This allows verification benches to access the model info for automated testing of these field types.  If ordt generates the register rtl in addition to the uvm model, backdoor paths to registers and register I/O nets (eg counter increment signals) will be accessible in the model.   Note that the hw paths in the uvm model assume the auto-generated RTL IO names are not overridden by the rdl (eg, through use of user-defined signals). 
 
-Rdl field info is accessible via model (in addition to inherited uvm_reg_field methods)
-Field access methods:
- is_sw_readable(), is_sw_writeable(), is_hw_readable(), is_hw_writeable()
-Counter field methods:
- get_incr_value(), has_incr_sat(), get_decr_value(), etc
-Interrupt field methods:
- get_intr_level_type(), get_intr_sticky_type(), etc
-Field IO signal name methods:
- get_hw_we_signal(), get_overflow_signal(), get_intr_signal(), etc
+####Test control properties in the UVM model
+
+Ordt adds a number of rdl/jspec properties to the uvm model for test control.  At the **uvm_reg_rdl** level, these include:
+
+* **don't test** property – intent to disable all tests of this register
+* **don't compare** property – intent to disable checking of read data for this register
+* **jspec category** – register classification
+
+At the **uvm_reg_field_rdl** level, the following test control properties are accessible:
+
+* **don't compare** property -> intent to disable checking of read data for this register
+* **jspec sub_category** – field/interrupt classification
+
+The **volatile** bit will be set at **uvm_reg_field** level under the following conditions:
+
+* A field is determined to be hw writeable or modified by hw
+* The **don't compare** property is set foe this field
+
+####Memories in the UVM model
+
+The **uvmreg_is_mem** property can be used to designate a replicated register as a **uvm_mem** to save memory space required to model large memories.  If so designated, the register will be modeled as a **uvm_mem** with replicated virtual registers (**uvm_vreg_rdl**) rather than multiple **uvm_reg**s.  Note that use of virtual registers is a modeling construct, but has no direct correlation to physical implementation of on-chip memory.   
+   
+To assist verification of virtual registers, an associative array of data values is added to **uvm_vreg_rdl**.  This staged data array allows a very lightweight version of the mirroring supported in **uvm_reg**.  Methods also handle bit shifting involved in setting or retrieving field values from a virtual register. 
+
+####UVM address coverpoints
+ 
+**UVM_CVR_ADDR_MAP** coverpoints are added to the model if the **include_address_coverage** ordt control parameter is specified.   
+
+####Interrupts in the UVM model
+
+Simple interrupt trees can be modeled in uvm output. Typically, this is specified in rdl by assigning the **intr** or **halt** output of an interrupt register to the **next** value of a field in an interrupt merge register. In the generated uvm model, interrupt fields representing the interrupt merge value will contain a reference to the driving child interrupt register.  This allows interrupt (and halt) trees to be walked in the model for creation of interrupt handling routines, etc.  SystemRDL interrupt **mask**/**enable** structure is also supported in the model for cases where the mask/enable is defined to be a field. Methods are provided to return the enabled/masked value of an interrupt field.
+
+####Callbacks in the UVM model
 
 In addition to the basic register functions modeled in the uvm ral, the uvm model generated by ordt includes callback support for modeling a subset of rdl-specified features:
-•	Alias registers (multiple external addresses accessing the same physical register with different sw access policies)
-•	Interrupt fields affected by values of enable/mask fields via the maskintrbits property
-interrupt hierarchy (see below)
 
-SystemRDL properties affecting UVM register model output
-
-Ordt allows the following boolean rdl register properties for control of testing:
-donttest– disable all tests of this register
-
-The is_volatile bit in uvm_reg_field derived classes will be set if hardware modifies the field value or if the rdl dontcompare property is set for the field.
-
-The uvmreg_is_mem property can be used to designate a replicated register as a uvm_mem to save memory space required to model large memories.  If so designated, the register will be modeled as a uvm_mem with replicated virtual registers rather than multiple uvm_regs. 
--- is_mem
-Large replicated register arrays can be modeled as a uvm_reg_mem with virtual regs (uvm_vreg) to conserve memory 
-This is only for reg model - has no correlation to physical memory 
-   
-staged methods - poor mans mirror
-
-
-test control:
-Field test control properties are accessible via model :
-rdl dontcompare property -> sets volatile bit in uvm field_rdl
-hw writeable fields -> sets volatile bit in uvm field_rdl
-Register test control properties are accessible via model:
-	rdl donttest and dontcompare properties -> available in uvm_reg_rdl
-	rdl category property - available in uvm_reg_rdl
-UVM address coverpoints:   
-UVM_CVR_ADDR_MAP coverpoints added to model if include_address_coverage control parameter is specified   
-
-Interrupts in the UVM model
-
-Interrupt register hierarchy is in model:
-Interrupt fields representing interrupt merge value contain pointer to driving register 
-Makes it possible to walk the interrupt tree on observed interrupt
-Callbacks in model keep parent merge fields in sync with child interrupt register status
-Rdl halt hierarchy is also supported (really an alternate intr) 
-Interrupt enables/masks are in model:
-	Interrupt fields that are enabled/masked by another field have a pointer to the field
-	Methods are provided to return enabled/masked value, get_masked(), etc
-	
+- **alias** registers (multiple external addresses accessing the same physical register with different sw access policies)
+- Interrupt fields affected by values of enable/mask fields via the **maskintrbits** property
