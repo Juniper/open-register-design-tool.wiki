@@ -1,5 +1,7 @@
 The Ordt tool supports an implementation of the SystemRDL v1.0 Register Description Language for describing and generating registers.   Rdl allows complex register structures such as counters and interrupt schemes to be described.  Information on SystemRDL can be found at [[http://accellera.org/downloads/standards/systemrdl]].
 
+Some SystemRDL examples can be found [[here|SystemRDL-examples]].
+
 ## Ordt differences from the SystemRDL 1.0 standard
 
 ### SystemRDL features not implemented
@@ -11,6 +13,8 @@ Several SystemRDL features are not implemented in the current version Ordt.  The
 * Selection of endianness/bit order.  **littleendian** and **lsb0** modes are assumed.
   
 * User defined properties
+
+* Overlapping/alias field definitions for a register
 
 * Perl and verilog RDL preprocessors as defined by SystemRDL
 
@@ -119,7 +123,7 @@ The **use_new_interface** and **use_interface** properties are added to allow en
 ---
 ####satoutput property added
 
-The **satoutput** counter field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no output indication is generated for a saturating counter. 
+The **satoutput** counter field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no saturation output indication is generated for a saturating counter. 
 
 ---
 ####external_decode keyword added
