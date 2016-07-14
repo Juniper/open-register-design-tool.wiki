@@ -4,7 +4,7 @@
 [[images/rdl_examples/basic_config.png]]
 
 ###Hw writeable register
-[[images/rdl_examples/hw_write.png)
+[[images/rdl_examples/hw_write.png]]
 
 ###Basic interrupt register
 [[images/rdl_examples/simple_intr.png]]
