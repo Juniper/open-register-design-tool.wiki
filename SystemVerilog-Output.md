@@ -5,7 +5,7 @@ Ordt generates a module named _\<name\>\_pio_ for each addrmap specified in RDL.
 
 Nested addrmaps will result in cascaded _\<name\>\_pio_ modules.  More information on generated RTL structure can be found [[here|Options-affecting-RTL-structure]].
 
-If **use_interface** or **use_new_interface** properties are specified in rdl, a systemverilog wrapper module _\<name\>\_pio\_iwrap_ will be created to provide interface encapsulated IO. See [[here|Using-SystemRDL-input#use_new_interface-and-use-interface-properties-added]] for additional information.   
+If **use_interface** or **use_new_interface** properties are specified in rdl, a systemverilog wrapper module _\<name\>\_pio\_iwrap_ will be created to provide interface encapsulated IO. See [[here|Using-SystemRDL-input#use_new_interface-and-use_interface-properties-added]] for additional information.   
 
 [[images/ordt_iwrap.png]]
    
