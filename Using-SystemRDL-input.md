@@ -26,7 +26,7 @@ The following SystemRDL keywords are not currently supported by Ordt:
 Ordt includes the following extensions/changes to SystemRDL v1.0:
 
 ---
-###### Field wildcards are allowed in dynamic assignments. 
+####Field wildcards are allowed in dynamic assignments. 
 For example, the wildcard below will set the **hw** property to rw for all fields in register status:
  
      int_status_reg status;
@@ -39,13 +39,13 @@ The wildcard below will set the **enable** property of each field in interrupt r
 Note: Use of field wildcards assumes field names and bit widths are appropriate for the specified assignment
 
 ---
-###### category, sub_category, js_attributes properties added:
+####category, sub_category, js_attributes properties added:
 * The register **category** and field **sub_category** properties are added for jspec flow compatibility.  Settings for these properties will be passed to jspec, xml, and uvm model outputs, but will have no effect on generated RTL. 
 
 * The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
 
 ---
-###### Interrupt modifiers are allowed to be used in lhs of property assignments.
+####Interrupt modifiers are allowed to be used in lhs of property assignments.
 
 For example, the following code sets **nonsticky** **intr** properties on register poll:
 
@@ -54,7 +54,7 @@ For example, the following code sets **nonsticky** **intr** properties on regist
      poll.*->nonsticky = true;    
 
 ---
-###### The root **addrmap** in a SystemRDL file must be explicitly instanced
+####The root **addrmap** in a SystemRDL file must be explicitly instanced
 
 For example,
 
@@ -67,7 +67,7 @@ For example,
      } root_map_name;    // <--- need an instanced addrmap at root for RTL generation
 
 ---
-###### Single backslash escapes supported
+####Single backslash escapes supported
 
 Ordt supports escaped instance and component names to allow use of rdl reserved keywords.
 For example:
@@ -75,7 +75,7 @@ For example:
      reg \enable;
 
 ---
-######Address shift operator added
+####Address shift operator added
 
 Ordt adds an address shift operator (**>>**) to allow creation of gaps in the address space.
 For example, the code below will create a 4 Byte gap between registers foo and bar:
@@ -84,12 +84,12 @@ For example, the code below will create a 4 Byte gap between registers foo and b
      reg bar >>0x4;
 
 ---
-###### uvmreg_is_mem property added
+####uvmreg_is_mem property added
 
 The **uvmreg_is_mem** property is added to designate that a replicated register should be modeled as a uvm_mem in uvm output to reduce memory footprint.  If so designated, the register will be modeled as a uvm_mem with replicated virtual registers rather than multiple uvm_regs.
 
 ---
-###### maskintrbits property added
+####maskintrbits property added
 
 The field **maskintrbits** property is added to allow an alternate interrupt field behavior when masking/enabling fields.  Specifying **maskintrbits** on an **intr** field with an **enable** or **mask** specified, will cause the enable/mask to modify the value of the field rather than just masking the output intr signal for the register.  This feature has use when capturing info that an interrupt has occurred more than once.  Note that since the field value is modified by **maskintrbits**, a halt output specified for this field will also be affected. 
 
@@ -111,23 +111,23 @@ For example, the code below with 3 interrupt registers (all 3 intr input signals
 	intr_reg3.intr_field ->maskintrbits = true;
 
 ---
-###### use_new_interface and use_interface properties added
+####use_new_interface and use_interface properties added
 
 The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
 [[images/ordt_iwrap.png]]
 
 ---
-###### satoutput property added
+####satoutput property added
 
 The **satoutput** counter field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no output indication is generated for a saturating counter. 
 
 ---
-###### external_decode keyword added
+####external_decode keyword added
 
 The **external_decode** keyword is added to identify external address regions that are not accessible by the ordt generated decoder (ie, the address region will be a hole in the generated decoder map)
 
 ---
-###### external type modifier support added
+####external type modifier support added
 
 External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE)** where currently allowed values of type are:
 
@@ -145,7 +145,7 @@ The following table shows a comparison of external interface type features:
 [[images/ordt_ext_type_table.png]]
 
 ---
-###### simple verilog logic expressions supported for signals
+####simple verilog logic expressions supported for signals
 
 Ordt allows use of simple verilog expressions (containing & | ^ ~) when assigning user defined signals.
 For example:
@@ -159,6 +159,6 @@ Note that user defined signals are also included in any sv interface wrapper for
 Also beware that use of user signals to define logic in this way will not be carried to tool outputs such as uvm model. 
 
 ---
-###### %instance in names and descriptions
+####%instance in names and descriptions
 
 Use of the string '%instance' in test names/descriptions will be converted to the current instance name.
