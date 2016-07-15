@@ -1,6 +1,7 @@
 [[Home]]  
 [[Running Ordt]]  
 [[Building Ordt from source]]  
+[[Running Ordt Tests]]  
   
 **Ordt Inputs**
 - [[Ordt Control Parameters]]  
