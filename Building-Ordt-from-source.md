@@ -1,10 +1,10 @@
 All ordt java source can be found in the src directory.  The code is partitioned into the following packages...
-- ordt.parse.* - antlr4 grammar files and antlr4 generated parser classes
-- ordt.extract - classes for extraction of input into internal model
-- ordt.output - general classes for walking the model and generating output 
-- ordt.output.* - child OutputBuilder classes for generating specific output forms
-- ordt.parameters - ordt control parameter classes
-- ordt.annotate - ordt model annotation classes
+- **ordt.parse.*** - antlr4 grammar files and antlr4 generated parser classes
+- **ordt.extract** - classes for extraction of input into internal model
+- **ordt.output** - general classes for walking the model and generating output 
+- **ordt.output.*** - child OutputBuilder classes for generating specific output forms
+- **ordt.parameters** - ordt control parameter classes
+- **ordt.annotate** - ordt model annotation classes
 
 The root class main for ordt can be found in src/ordt/extract/Ordt.java.
 
