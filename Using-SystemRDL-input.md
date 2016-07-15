@@ -1,6 +1,6 @@
 The Ordt tool supports an implementation of the SystemRDL v1.0 Register Description Language for describing and generating registers.   Rdl allows complex register structures such as counters and interrupt schemes to be described.  Information on SystemRDL can be found at [[http://accellera.org/downloads/standards/systemrdl]].
 
-Some SystemRDL examples can be found [[here|SystemRDL-examples]].
+Some SystemRDL examples can be found [[here|SystemRDL-examples]] as well as in the [test area](https://github.com/Juniper/open-register-design-tool/tree/master/test/basic_tests).
 
 ## Ordt differences from the SystemRDL 1.0 standard
 
