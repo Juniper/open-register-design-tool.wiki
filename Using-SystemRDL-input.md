@@ -21,10 +21,10 @@ Several SystemRDL features are not implemented in the current version Ordt.  The
 ### Unimplemented SystemRDL Keywords
 The following SystemRDL keywords are not currently supported by Ordt:
 
-     arbiter          addressing   clock        swmod         swacc
-     sharedextbus     errextbus    littleendian bigendian     rsvdset
-     rsvdsetX         bridge       shared       msb0          lsb0
-     sync             async        internal     alignment     accesswidth
+     arbiter         addressing   clock        sync          async
+     sharedextbus    errextbus    littleendian bigendian     rsvdset
+     rsvdsetX        bridge       shared       msb0          lsb0
+     internal        alignment    accesswidth
 
 ### Ordt Extensions to the SystemRDL 1.0 standard
 Ordt includes the following extensions/changes to SystemRDL v1.0:
