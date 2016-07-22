@@ -46,7 +46,7 @@ To assist verification of virtual registers, an associative array of data values
 
 ####UVM address coverpoints
  
-**UVM_CVR_ADDR_MAP** coverpoints are added to the model if the **include_address_coverage** ordt control parameter is specified.   
+**UVM_CVR_ADDR_MAP** coverpoints are added to the model if the [[include_address_coverage|Ordt-Control-Parameters#uvmregs-output-parameters]] ordt control parameter is specified.   
 
 ####Interrupts in the UVM model
 
