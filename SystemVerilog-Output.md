@@ -65,3 +65,8 @@ Ordt generates the following logic module IO for passing register and field info
 #### Bitwise field IO:
     
 [[images/ordt_bit_io_table.png]]
+
+---
+###Coverage info in SystemVerilog output
+
+Ordt can embed coverpoints for field data using the [[rtl_coverage|Using-SystemRDL-input#rtl_coverage-property-added]] rdl property or for basic counter/interrupt input signals using the [[include_default_coverage|Ordt-Control-Parameters#systemverilog-output-parameters]] control parameter. 
