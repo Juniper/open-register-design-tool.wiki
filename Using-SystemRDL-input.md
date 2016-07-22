@@ -123,7 +123,12 @@ The **use_new_interface** and **use_interface** properties are added to allow en
 ---
 ####satoutput property added
 
-The **satoutput** counter field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no saturation output indication is generated for a saturating counter. 
+The **satoutput** counter boolean field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no saturation output indication is generated for a saturating counter. 
+
+---
+####rtl_coverage property added
+
+The **rtl_coverage** boolean field property is added to allow generation of a toggle coverpoint for specified field values in systemverilog output.  All field coverpoints will be added in a single _field\_cg_ covergroup. 
 
 ---
 ####external_decode keyword added
