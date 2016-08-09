@@ -223,3 +223,28 @@ Return all leaf child interrupt fields in this field's interrupt hierarchy that.
 are contributing to an active intr or halt.
 
 ---
+function void **set_associated_vreg()**
+
+Parameters:
+
+- input uvm_vreg_rdl **associated_vreg**
+
+Set the uvm_vreg_rdl that is associated with this interrupt field.
+
+---
+function uvm_vreg_rdl **get_associated_vreg()**
+
+Parameters:
+
+
+Return the uvm_vreg_rdl that is associated with this interrupt field.
+
+---
+function bit **has_associated_vreg()**
+
+Parameters:
+
+
+Return 1 if a uvm_vreg_rdl is associated with this interrupt field.
+
+---
