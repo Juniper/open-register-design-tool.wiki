@@ -167,6 +167,8 @@ For example:
 Note that user defined signals are also included in any sv interface wrapper for their defined hierarchy. 
 Also beware that use of user signals to define logic in this way will not be carried to tool outputs such as uvm model. 
 
+When declaring a signal for use in the right hand side of a property assignment, the signal declaration should occur prior to the declaration of the left hand side assignment instance.
+
 ---
 ####%instance in names and descriptions
 
