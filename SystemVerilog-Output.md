@@ -12,13 +12,13 @@ If **use_interface** or **use_new_interface** properties are specified in rdl, a
 ---
 ###SystemVerilog processor IO
 
-Ordt generates the following decoder module IO that will be driven by processor logic.  Four processor interface forms are currently supported: default, leaf, ring16, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
+Ordt generates the following decoder module IO that will be driven by processor logic.  7 processor interface forms are currently supported: parallel, leaf, ring8, ring16, ring32, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
 
-#### Default processor interface
-The default interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = default**.
+#### Parallel processor interface
+The default parallel interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = parallel**.
    
 [[images/ordt_default_io_table.png]]
-_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(DEFAULT)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a default processor interface._
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(PARALLEL)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a parallel processor interface._
 
 
 #### Leaf processor interface
@@ -34,11 +34,25 @@ The serial8 interface type provides a 8 bit data buses for read/write transfer. 
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(SERIAL8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a serial8 processor interface._
 
 
+#### 8 bit ring interface
+The ring8 interface type provides a 8 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring8**.  
+   
+[[images/ordt_ring8_io_table.png]]
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring8 processor interface._
+
+
 #### 16 bit ring interface
-The ring16 interface type provides a 16 bit data buses for read/write transfer.  Specify using **root_decoder_interface = ring16**.  
+The ring16 interface type provides a 16 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring16**.  
    
 [[images/ordt_ring16_io_table.png]]
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING16_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
+
+
+#### 32 bit ring interface
+The ring32 interface type provides a 32 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring32**.  
+   
+[[images/ordt_ring32_io_table.png]]
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING32_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
    
 ---
