@@ -146,9 +146,13 @@ External interface type support is added to allow a variety of rtl connectivity 
 
 **SRAM** – simplified interface supporting only a single data width and contiguous addresses
 
-**SERIAL8_D**n – 8bit serial data interface
+**SERIAL8_D**n – 8 bit point to point data interface (n specifies additional cycle delay to/from ring master)
 
-**RING16_D**n – 16bit serial ring interface
+**RING8_D**n – 8 bit ring interface (n specifies additional cycle delay to/from ring master)
+
+**RING16_D**n – 16 bit ring interface (n specifies additional cycle delay to/from ring master)
+
+**RING32_D**n – 32 bit ring interface (n specifies additional cycle delay to/from ring master)
 
 The following table shows a comparison of external interface type features:
 [[images/ordt_ext_type_table.png]]
