@@ -105,7 +105,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
  
 **export_start_end** (type=boolean, default=false): if true, addr_start|addr_end outputs will be generated for connection to the leaf block (non-macro blocks).  If no external_decode structures are specified, a single start/end pair will be created.  This parameter is only valid when decoder type is _leaf_.
 
-**use_gated_logic_clock** (type=boolean, default=false): if true, a separate clock input (gclk) will be added to generated modules providing gated clock control of register logic.  Generated decode modules will still use the ungated clock input (uclk) and will also provide a clock enable output that is activated upon module access and can be used to control an external clock gate for gclk.    
+**use_gated_logic_clock** (type=boolean, default=false): if true, a separate clock input (gclk) will be added to generated modules providing gated clock control of register logic.  Generated decode modules will still use the ungated clock input (uclk) and will also provide a clock enable output that is activated upon module access and can be used to control an external clock gate for gclk.  Note that control of gated clock logic in any address regions specified as external must be handled by the designer so that responses are generated correctly.   
+
+**gated_logic_access_delay** (type=int, default=5): if **use_gated_logic_clock** is specified, incoming read/write transactions will be delayed internally by the specified number of clock cycles.  Intent of this delay is to allow clocks from external clock gate controlled by the decoder to stabilize before driving register logic.    
    
 **always_generate_iwrap** (type= boolean, default= false):  By default a wrapper module creating systemverilog interface encapsulations will only be created if the use_new_interface or use_interface properties are specified in rdl.  Setting this property true will always create the interface wrapper module. 
 
@@ -113,7 +115,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **generate_child_addrmaps** (type=boolean, default=false):  If true, systemverilog modules will be generated for all addrmaps specified in the rdl hierarchy, even those in external regions.  If false, only the root module containing decoder/logic rtl will be created.  Child adddrmaps in an external(BBV5_16) region will be generated with processor interface type of _leaf_ to facilitate connection of child modules via a bbv5 ring.  Child addrmaps in  external(SERIAL8_Dn) or external(RING16_Dn) regions will be generated with interface type of _serial8_ and _ring16_, respectively, to allow direct connection of cascaded maps.  Child addrmaps without an external designation or in an external(DEFAULT) region will be generated with interface type of _default_ to allow direct connection of cascaded maps.
 
-**ring_inter_node_delay** (type=int, default=0): specifies the number of delay stages to be added between generated ring attached decoders.  This parameter is only valid when decoder type is _ring16_. 
+**ring_inter_node_delay** (type=int, default=0): specifies the number of delay stages to be added between generated ring attached decoders.  This parameter is only valid when generating decoders of type _ring8_, _ring16_, or _ring32_. 
 
 **bbv5_timeout_input** (type=boolean, default=false): if true, a 12b input port(s) is added to the driving module for each region specified as external(BBV5_16).  This allows bbv5 ring transaction timeouts to be set via RTL or a configuration field.
 
