@@ -160,7 +160,7 @@ The following table shows a comparison of external interface type features:
 ---
 ####simple verilog logic expressions supported for signals
 
-Ordt allows use of simple verilog expressions (containing & | ^ ~) when assigning user defined signals.
+Ordt allows use of simple verilog expressions (containing bitwise & | ^ ~ operators, shift << >> operators, catenation { } operators, and parentheses) when assigning user defined signals.
 For example:
 
         signal {} intr1_cntl;                // define a new control signal
