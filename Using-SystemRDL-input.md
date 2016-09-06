@@ -12,7 +12,7 @@ Several SystemRDL features are not implemented in the current version Ordt.  The
 
 * Selection of endianness/bit order.  **littleendian** and **lsb0** modes are assumed.
   
-* User defined properties
+* User defined reference properties.  Ordt supports numeric, string, and boolean user defined properties.  To avoid name collisions, user property names should begin with **p_**, though this can be overridden by the **restrict_defined_property_names** rdl input parameter.  Currently, user defined property values are included in generated **xml** and **uvmregs** output.
 
 * Overlapping/alias field definitions for a register
 
