@@ -63,3 +63,31 @@ Return the uvm_reg_block_rdl element that is the specified number of ancestor
 levels from the current block/register.
 
 ---
+function void **add_def_property()**
+
+Parameters:
+
+- input string **name**
+- input string **value**
+
+Add a user-defined property to this rdl class instance
+
+---
+function bit **has_def_property()**
+
+Parameters:
+
+- input string **name**
+
+Returns 1 if a user-defined property of specified name exists for this rdl class instance
+
+---
+function string **get_def_property()**
+
+Parameters:
+
+- input string **name**
+
+Returns a user-defined property of specified name for this rdl class instance
+
+---
