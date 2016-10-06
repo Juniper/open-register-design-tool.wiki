@@ -1,3 +1,21 @@
+* [[SystemVerilog output structure and interface encapsulation|SystemVerilog-Output#SystemVerilog-output-structure]]  
+
+ .....[[External registers and decoder hierarchy|Options-affecting-RTL-structure]]
+ .....[[Decoder interface types|Options-affecting-RTL-structure#Decoder-and-child-region-interface-options]]  
+
+* [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#SystemVerilog-processor-IO]]  
+
+ .....[[Parallel|SystemVerilog-Output#Parallel-processor-interface]] interface
+ .....[[Leaf|SystemVerilog-Output#Leaf-processor-interface]] interface
+ .....[[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface
+ .....([[8|SystemVerilog-Output#8-bit-ring-interface]]/
+ [[16|SystemVerilog-Output#16-bit-ring-interface]]/
+ [[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
+
+* [[SystemVerilog generated register IO info|SystemVerilog-Output#SystemVerilog-internal-logic-IO]]  
+* [[Coverage info in SystemVerilog output|SystemVerilog-Output#Coverage-info-in-SystemVerilog-output]]  
+
+---
 ###SystemVerilog output structure
 
 Ordt generates a module named _\<name\>\_pio_ for each addrmap specified in RDL.   Within _\<name\>\_pio_ two submodules are created: _\<name\>\_jrdl_decode_ and  _\<name\>\_jrdl_logic_ which contain the address decode and register logic, respectively.   
@@ -15,7 +33,7 @@ If **use_interface** or **use_new_interface** properties are specified in rdl, a
 Ordt generates the following decoder module IO that will be driven by processor logic.  7 processor interface forms are currently supported: parallel, leaf, ring8, ring16, ring32, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
 
 #### Parallel processor interface
-The default parallel interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = parallel**.
+The parallel interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = parallel**.
    
 [[images/ordt_default_io_table.png]]
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(PARALLEL)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a parallel processor interface._
