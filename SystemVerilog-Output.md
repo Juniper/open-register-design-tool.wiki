@@ -8,9 +8,7 @@
  .....[[Parallel|SystemVerilog-Output#Parallel-processor-interface]] interface
  .....[[Leaf|SystemVerilog-Output#Leaf-processor-interface]] interface
  .....[[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface
- .....([[8|SystemVerilog-Output#8-bit-ring-interface]]/
- [[16|SystemVerilog-Output#16-bit-ring-interface]]/
- [[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
+ .....([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
 
 * [[SystemVerilog generated register IO info|SystemVerilog-Output#SystemVerilog-internal-logic-IO]]  
 * [[Coverage info in SystemVerilog output|SystemVerilog-Output#Coverage-info-in-SystemVerilog-output]]  
