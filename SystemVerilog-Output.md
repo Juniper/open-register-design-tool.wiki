@@ -2,7 +2,7 @@
 
  .....[[External registers and decoder hierarchy|Options-affecting-RTL-structure]]
  .....[[Decoder interface types|Decoder-and-child-region-interface-options]]  
-
+ .....[[Secondary uP interfaces|Decoder-and-child-region-interface-options#secondary-up-interfaces]]
 * [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-io]]  
 
  .....[[Parallel|SystemVerilog-Output#parallel-processor-interface]] interface
@@ -10,8 +10,9 @@
  .....[[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface
  .....([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
 
-* [[SystemVerilog generated register IO info|SystemVerilog-Output#systemverilog-internal-logic-io]]  
-* [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]  
+* [[SystemVerilog generated register IO info|SystemVerilog-Output#systemverilog-internal-logic-io]]
+* [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]
+* [[Using a gated clock for register logic|SystemVerilog-Output#using-a-gated-logic-clock]]
 
 ---
 ###SystemVerilog output structure
@@ -100,3 +101,12 @@ Ordt generates the following logic module IO for passing register and field info
 ###Coverage info in SystemVerilog output
 
 Ordt can embed coverpoints for field data using the [[rtl_coverage|Using-SystemRDL-input#rtl_coverage-property-added]] rdl property or for basic counter/interrupt input signals using the [[include_default_coverage|Ordt-Control-Parameters#systemverilog-output-parameters]] control parameter. 
+
+---
+###Using a gated logic clock
+
+By default, ordt will provide a single clock input (clk) that drives all sequential logic in the generated RTL.  If the **use_gated_logic_clock** control parameter is specified, a separate clock input (gclk) will be added to generated modules providing gated clock control of register logic. Generated decode modules will still use the ungated clock input (uclk) and will also provide a clock enable output that is activated upon module access by the uP and can be used to control an external clock gate. Note that control of gated clock logic in any address regions specified as external must be handled by the designer so that responses are generated correctly.
+
+The **gated_logic_access_delay** access parameter can be used to delay start of transactions internal to the decoder by the specified number of clock cycles. Intent of this delay is to allow gated clocks from the external clock gate controlled by the decoder enable to stabilize before driving register logic.
+
+[[images/sv_structure/clock_gate.png]]
