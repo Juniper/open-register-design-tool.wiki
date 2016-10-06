@@ -1,7 +1,7 @@
 * [[SystemVerilog output structure and interface encapsulation|SystemVerilog-Output#systemverilog-output-structure]]  
 
  .....[[External registers and decoder hierarchy|Options-affecting-RTL-structure]]
- .....[[Decoder interface types|Options-affecting-RTL-structure#decoder-and-child-region-interface-options]]  
+ .....[[Decoder interface types|Decoder-and-child-region-interface-options]]  
 
 * [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-io]]  
 
