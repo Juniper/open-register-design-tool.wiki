@@ -25,7 +25,12 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       // systemverilog output parameters
       output systemverilog {
       	leaf_address_size = 40              // leaf address bits
-        root_decoder_interface = ring16     // default | leaf | serial8 | ring16
+        root_decoder_interface = ring16     // parallel | leaf | serial8 | ring8 | ring16 | ring32
+        secondary_decoder_interface = serial8  // none | parallel | serial8 | ring8 | ring16 | ring32 | engine1
+        secondary_base_address = 0x40       // base address as viewed by secondary decoder interface 
+        secondary_low_address = 0x50        // low valid address on secondary decoder interfaces
+        secondary_high_address = 0x5f       // high valid address on secondary decoder interfaces
+        secondary_on_child_addrmaps = true  // add secondary interface to child decoders also
       	base_addr_is_parameter = false      // base address parameter will be added to top module
       	module_tag = "_version1"            // tag to be added to generated module names
       	use_gated_logic_clock = false       // use separate gated clock for registers
@@ -95,7 +100,17 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **process_component** (type=string, default= null):  Similar to the process_typedef property for jspec, allows only rdl rool level components having the specified name to be processed.
 
 ## Systemverilog output parameters
-**root_decoder_interface** (value=[parallel|leaf|serial8|ring16], default=parallel):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be parallel type, which provides a generic read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring16 mode generates a 16bit data interface that supports multiple client decoders attached as a ring.  The ring16 mode is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder.   
+**root_decoder_interface** (value=[parallel|leaf|serial8|ring8/16/32], default=leaf):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be leaf type, The parallel type provides a generic parallel data read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8 bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring8/16/32 modes generate a 8/16/32 bit data interface that supports multiple client decoders attached as a ring.  The ring8/16/32 modes are compatible with their corresponding external(SERIAL8/16/32_Dn) interface types that can be specified on a parent decoder.   
+
+**secondary_decoder_interface** (value=[none|parallel|leaf|serial8|ring8/16/32|engine1], default=none):  specifies the secondary processor interface of the generated root decoder module.
+
+**secondary_base_address** (type=address, default=null):  specifies the base address as viewed by the secondary decoder interface.
+
+**secondary_low_address** (type=address, default=null):  specifies the low valid address on secondary decoder interfaces.  Accesses to addresses below this value will result in a nack response.
+
+**secondary_high_address** (type=address, default=null):  specifies the high valid address on secondary decoder interfaces.  Accesses to addresses above this value will result in a nack response.
+
+**secondary_on_child_addrmaps** (type=boolean, default=false):  if true, secondary uP interfaces will be added to generated child decoders also.  By default, the secondary interface is only added to the root decoder.
 
 **base_addr_is_parameter** (type=boolean, default=false): if true, an input parameter controlling block base address will be added to generated root and decoder modules. This parameter is only valid when decoder type is _leaf_ or _ring16_, where these interface protocols allow multiple destination nodes and thus require additional address information (a unique base address) to identify each node.  If false, the value of the global base_address parameter will be assigned directly in the generated RTL.
 
