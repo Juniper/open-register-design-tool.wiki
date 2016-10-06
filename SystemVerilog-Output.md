@@ -1,4 +1,4 @@
-* [[SystemVerilog output structure and interface encapsulation|SystemVerilog-Output#systemVerilog-output-structure]]  
+* [[SystemVerilog output structure and interface encapsulation|SystemVerilog-Output#systemverilog-output-structure]]  
 
  .....[[External registers and decoder hierarchy|Options-affecting-RTL-structure]]
  .....[[Decoder interface types|Options-affecting-RTL-structure#decoder-and-child-region-interface-options]]  
