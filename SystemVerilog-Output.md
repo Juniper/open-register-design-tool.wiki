@@ -3,14 +3,14 @@
  .....[[External registers and decoder hierarchy|Options-affecting-RTL-structure]]
  .....[[Decoder interface types|Options-affecting-RTL-structure#decoder-and-child-region-interface-options]]  
 
-* [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-IO]]  
+* [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-io]]  
 
  .....[[Parallel|SystemVerilog-Output#parallel-processor-interface]] interface
  .....[[Leaf|SystemVerilog-Output#leaf-processor-interface]] interface
  .....[[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface
  .....([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
 
-* [[SystemVerilog generated register IO info|SystemVerilog-Output#systemVerilog-internal-logic-io]]  
+* [[SystemVerilog generated register IO info|SystemVerilog-Output#systemverilog-internal-logic-io]]  
 * [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]  
 
 ---
