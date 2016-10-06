@@ -107,6 +107,6 @@ Ordt can embed coverpoints for field data using the [[rtl_coverage|Using-SystemR
 
 By default, ordt will provide a single clock input (clk) that drives all sequential logic in the generated RTL.  If the **use_gated_logic_clock** control parameter is specified, a separate clock input (gclk) will be added to generated modules providing gated clock control of register logic. Generated decode modules will still use the ungated clock input (uclk) and will also provide a clock enable output that is activated upon module access by the uP and can be used to control an external clock gate. Note that control of gated clock logic in any address regions specified as external must be handled by the designer so that responses are generated correctly.
 
-The **gated_logic_access_delay** access parameter can be used to delay start of transactions internal to the decoder by the specified number of clock cycles. Intent of this delay is to allow gated clocks from the external clock gate controlled by the decoder enable to stabilize before driving register logic.
+The **gated_logic_access_delay** access parameter can be used to delay start of transactions internal to the decoder by the specified number of clock cycles. Intent of this delay is to allow gated clocks from the external clock gate controlled by the decoder enable to stabilize before accessing register logic.
 
 [[images/sv_structure/clock_gate.png]]
