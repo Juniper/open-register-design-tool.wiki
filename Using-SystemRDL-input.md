@@ -3,7 +3,12 @@ The Ordt tool supports an implementation of the SystemRDL v1.0 Register Descript
 Some SystemRDL examples can be found [[here|SystemRDL-examples]] as well as in the [test area](https://github.com/Juniper/open-register-design-tool/tree/master/test/basic_tests).
 
 ## Ordt differences from the SystemRDL 1.0 standard
+* [[SystemRDL features not implemented|Using-SystemRDL-input#systemrdl-features-not-implemented]]
+* [[Ordt syntax differences vs SystemRDL|Using-SystemRDL-input#ordt-syntax-differences-vs-systemrdl]]
+* [[Ordt property extensions to SystemRDL|Using-SystemRDL-input#ordt-property-extensions-to-systemrdl]]
 
+---
+---
 ### SystemRDL features not implemented
 
 Several SystemRDL features are not implemented in the current version Ordt.  These include:
@@ -26,8 +31,10 @@ The following SystemRDL keywords are not currently supported by Ordt:
      rsvdsetX        bridge       shared       msb0          lsb0
      internal        alignment    accesswidth
 
-### Ordt Extensions to the SystemRDL 1.0 standard
-Ordt includes the following extensions/changes to SystemRDL v1.0:
+---
+---
+### Ordt syntax differences vs SystemRDL
+Ordt includes the following extensions/changes relative to SystemRDL v1.0 syntax:
 
 ---
 ####Field wildcards are allowed in dynamic assignments. 
@@ -41,12 +48,6 @@ The wildcard below will set the **enable** property of each field in interrupt r
      status.*->enable = enable_reg.*;   
 
 Note: Use of field wildcards assumes field names and bit widths are appropriate for the specified assignment
-
----
-####category, sub_category, js_attributes properties added:
-* The register **category** and field **sub_category** properties are added for jspec flow compatibility.  Settings for these properties will be passed to jspec, xml, and uvm model outputs, but will have no effect on generated RTL. 
-
-* The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
 
 ---
 ####Interrupt modifiers are allowed to be used in lhs of property assignments.
@@ -86,50 +87,6 @@ For example, the code below will create a 4 Byte gap between registers foo and b
 
      reg foo;
      reg bar >>0x4;
-
----
-####uvmreg_is_mem property added
-
-The **uvmreg_is_mem** property is added to designate that a replicated register should be modeled as a uvm_mem in uvm output to reduce memory footprint.  If so designated, the register will be modeled as a uvm_mem with replicated virtual registers rather than multiple uvm_regs.
-
----
-####maskintrbits property added
-
-The field **maskintrbits** property is added to allow an alternate interrupt field behavior when masking/enabling fields.  Specifying **maskintrbits** on an **intr** field with an **enable** or **mask** specified, will cause the enable/mask to modify the value of the field rather than just masking the output intr signal for the register.  This feature has use when capturing info that an interrupt has occurred more than once.  Note that since the field value is modified by **maskintrbits**, a halt output specified for this field will also be affected. 
-
-For example, the code below with 3 interrupt registers (all 3 intr input signals assumed to driven by the same net) will cause reg1, reg2, and reg3 intr_field to be set on the first, second, and third active cycle of the intr input.  Clearing the intr_field bit in reg1 will cause the bit to be cleared in the other 2 registers also.
-        
-	reg intr_reg {
-           default reset = 0;
-           field { sw=rw; hw=na; intr; woclr; } intr_field;
-	};
-	    
-	intr_reg intr_reg1 @0x100;
-
-	intr_reg intr_reg2 @0x200;
-	intr_reg2.intr_field ->enable = intr_reg1.intr_field;
-	intr_reg2.intr_field ->maskintrbits = true;
-
-	intr_reg intr_reg3 @0x300;
-	intr_reg3.intr_field ->enable = intr_reg2.intr_field;
-	intr_reg3.intr_field ->maskintrbits = true;
-
----
-####use_new_interface and use_interface properties added
-
-The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
-[[images/ordt_iwrap.png]]
-
----
-####satoutput property added
-
-The **satoutput** counter boolean field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no saturation output indication is generated for a saturating counter. 
-
----
-####rtl_coverage property added
-
-The **rtl_coverage** boolean field property is added to allow generation of a toggle coverpoint for specified field values in systemverilog output.  All field coverpoints will be added in a single _field\_cg_ covergroup. 
-
 ---
 ####external_decode keyword added
 
@@ -177,3 +134,62 @@ When declaring a signal for use in the right hand side of a property assignment,
 ####%instance in names and descriptions
 
 Use of the string '%instance' in test names/descriptions will be converted to the current instance name.
+
+---
+---
+### Ordt property extensions to SystemRDL
+Ordt adds the following rdl properties:
+
+---
+####category, sub_category, js_attributes properties added:
+* The register **category** and field **sub_category** properties are added for jspec flow compatibility.  Settings for these properties will be passed to jspec, xml, and uvm model outputs, but will have no effect on generated RTL. 
+
+* The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
+
+---
+####maskintrbits property added
+
+The field **maskintrbits** property is added to allow an alternate interrupt field behavior when masking/enabling fields.  Specifying **maskintrbits** on an **intr** field with an **enable** or **mask** specified, will cause the enable/mask to modify the value of the field rather than just masking the output intr signal for the register.  This feature has use when capturing info that an interrupt has occurred more than once.  Note that since the field value is modified by **maskintrbits**, a halt output specified for this field will also be affected. 
+
+For example, the code below with 3 interrupt registers (all 3 intr input signals assumed to driven by the same net) will cause reg1, reg2, and reg3 intr_field to be set on the first, second, and third active cycle of the intr input.  Clearing the intr_field bit in reg1 will cause the bit to be cleared in the other 2 registers also.
+        
+	reg intr_reg {
+           default reset = 0;
+           field { sw=rw; hw=na; intr; woclr; } intr_field;
+	};
+	    
+	intr_reg intr_reg1 @0x100;
+
+	intr_reg intr_reg2 @0x200;
+	intr_reg2.intr_field ->enable = intr_reg1.intr_field;
+	intr_reg2.intr_field ->maskintrbits = true;
+
+	intr_reg intr_reg3 @0x300;
+	intr_reg3.intr_field ->enable = intr_reg2.intr_field;
+	intr_reg3.intr_field ->maskintrbits = true;
+
+---
+####rtl_coverage property added
+
+The **rtl_coverage** boolean field property is added to allow generation of a toggle coverpoint for specified field values in systemverilog output.  All field coverpoints will be added in a single _field\_cg_ covergroup. 
+
+---
+####satoutput property added
+
+The **satoutput** counter boolean field property is added to control generation of saturation output signals when the **incrsaturate** or **decrsaturate** options are specified.  By default no saturation output indication is generated for a saturating counter. 
+
+---
+####use_new_interface and use_interface properties added
+
+The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
+[[images/ordt_iwrap.png]]
+
+---
+####uvmreg_is_mem property added
+
+The **uvmreg_is_mem** boolean register property is added to designate that a replicated register should be modeled as a uvm_mem in uvm output to reduce memory footprint.  If so designated, the register will be modeled as a uvm_mem with replicated virtual registers rather than multiple uvm_regs.
+
+---
+####uvmreg_prune property added
+
+The **uvmreg_prune** boolean register property is added to designate that a register should not be added to the generated uvm register model.  Any uvm blocks having all child registers specified as **uvmreg_prune** will also be omitted from the model.
