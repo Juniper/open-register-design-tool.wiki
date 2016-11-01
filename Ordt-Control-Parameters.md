@@ -71,9 +71,11 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	suppress_no_category_warnings = true   // inhibit reg has no category messages
       	include_address_coverage = true        // include address coverage in model
       	max_reg_coverage_bins = 64             // limit address coverage bins for replicated regs
+	reuse_uvm_classes = true               // allow reuse of register and block classes in model
       }
       
       annotate {
+        set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all matching register sets
         set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
         set_field_property cppmod_prune = "true" instances "field_name" // set parameter on all matching fields
       }
@@ -156,6 +158,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **include_address_coverage** (type=boolean, default=false):  If true, address coverage will be included in the generated UVM model.
 
 **max_reg_coverage_bins** (type=int, default=128):  If specified, coverage bins for replicated registers will be limited to the specified count.
+
+**reuse_uvm_classes** (type=boolean, default=false):  If specified, uvm block and register classes with similar properties (excluding parent/ancestor derived info) will be reused in the generated uvm model.  This can significantly reduce the number of unique classes defined in the model (the class instance count remains the same).
 
 ## Register list output parameters
 **display_external_regs** (type=boolean, default=true):  If true, external registers are included in output.
