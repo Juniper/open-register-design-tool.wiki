@@ -71,7 +71,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	suppress_no_category_warnings = true   // inhibit reg has no category messages
       	include_address_coverage = true        // include address coverage in model
       	max_reg_coverage_bins = 64             // limit address coverage bins for replicated regs
-	reuse_uvm_classes = true               // allow reuse of register and block classes in model
+      	reuse_uvm_classes = true               // allow reuse of register and block classes in model
       }
       
       annotate {
