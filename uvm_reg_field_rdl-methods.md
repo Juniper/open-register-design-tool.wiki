@@ -1,6 +1,6 @@
 ##uvm_reg_field_rdl class methods
 
-**uvm_reg__field_rdl** extends the **uvm_reg_field** class to add functionality for querying rdl field properties and building hierarchical RTL signal names from the UVM model.
+**uvm_reg_field_rdl** extends the **uvm_reg_field** class to add functionality for querying rdl field properties and building hierarchical RTL signal names from the UVM model.
 
 ###Methods:
 
