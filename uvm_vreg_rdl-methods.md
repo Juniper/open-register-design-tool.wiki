@@ -196,3 +196,12 @@ Parameters:
 Returns a user-defined property of specified name for this rdl class instance
 
 ---
+function string **remove_def_property()**
+
+Parameters:
+
+- input string **name**
+
+Removes the user-defined property of specified name for this rdl class instance
+
+---
