@@ -97,7 +97,7 @@ The **external_decode** keyword is added to identify external address regions th
 
 External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE)** where currently allowed values of type are:
 
-**DEFAULT** – parallel data read/write interface
+**PARALLEL** – parallel data read/write interface
 
 **BBV5_16** – interface to pio version 5 backbone root module supporting 16b data rings
 
@@ -136,6 +136,42 @@ When declaring a signal for use in the right hand side of a property assignment,
 Use of the string '%instance' in test names/descriptions will be converted to the current instance name.
 
 ---
+####fieldstruct component type added
+
+Ordt allows use of **fieldstruct** component to define groups of fields/fieldstructs for reuse.
+For example:
+
+        // define a simple fieldstruct
+        fieldstruct fs1 {
+            field { sw=rw; hw=rw; we; } fld1[4] = 4'd0;
+            field { sw=rw; hw=r; } fld2;
+        };
+        // define fieldstruct w/ field gaps
+        fieldstruct fs2 {
+            field { sw=rw; hw=rw; we; } fld1[3:0] = 4'd0;
+            field { sw=rw; hw=r; } fld2[8:8];
+        };
+        // define fieldstruct w/ an explicit width
+        fieldstruct fs3 {
+            fieldstructwidth = 8;
+            field { sw=rw; hw=rw; we; } fld1[4] = 4'd0;
+            field { sw=rw; hw=r; } fld2;
+        };
+        // define a hierarchical fieldstruct
+        fieldstruct hier_fs {
+            fs1 fs1;
+            field { sw=rw; hw=r; } fld1;
+            fs2 fs2;
+        };
+	    
+        // register using these fieldstructs
+        reg {
+            hier_fs hier_fs;
+            fs3 fs3[31:24];  // fieldstruct at a specific bit position
+        } areg[2];
+ 
+
+---
 ---
 ### Ordt property extensions to SystemRDL
 Ordt adds the following rdl properties:
@@ -145,6 +181,11 @@ Ordt adds the following rdl properties:
 * The register **category** and field **sub_category** properties are added for jspec flow compatibility.  Settings for these properties will be passed to jspec, xml, and uvm model outputs, but will have no effect on generated RTL. 
 
 * The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
+
+---
+####fieldstructwidth property added
+
+The **fieldstructwidth** integer fieldstruct property is added to allow a minimum fieldstruct width to be defined. 
 
 ---
 ####maskintrbits property added
@@ -181,8 +222,13 @@ The **satoutput** counter boolean field property is added to control generation 
 ---
 ####use_new_interface and use_interface properties added
 
-The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.
+The **use_new_interface** and **use_interface** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog interfaces.   These properties can be applied to regfile, reg, fieldstruct, or field components or instances – if either is specified within rdl input, systemverilog output will include a module named _\<name\>\_pio\_iwrap_  that wraps the generated _\<name\>\_pio_  module and converts all field IO signals within the specified hierarchy to an interface that may be accessed externally.  **use_new_interface** will create a systemverilog interface definition having name defined by its rdl instance hierarchy and include this definition in generated systemverilog output.  Alternately, **use_interface**=\<intf_name\> can be specified to enable use of externally defined interfaces – in this case, no interface definition will be created and the specified \<intf_name\> will be used in the  _\<name\>\_pio\_iwrap_ module.  By default, new interface/struct definitions will be created for each instance having **use_new_interface** or **use_new_struct** specified.  The **reuse_iwrap_structures** ordt control parameter can be used to create only unique structure definitions and reuse these where appropriate.
+
 [[images/ordt_iwrap.png]]
+
+####use_new_struct and use_struct properties added
+
+Similarly, the **use_new_struct** and **use_struct** properties are added to allow encapsulation of generated field systemverilog IO signals within systemverilog structs.
 
 ---
 ####uvmreg_is_mem property added
