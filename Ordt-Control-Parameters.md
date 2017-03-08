@@ -42,6 +42,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	ring_inter_node_delay = 2           // delay stages to be added between generated decoders using ring interface type
       	bbv5_timeout_input = true           // add input port(s) for bb root interface timeout
       	include_default_coverage = true     // include default cover points in rtl
+      	pulse_intr_on_clear = true          // pulse interrupt output low if any child in intr tree is cleared
+      	reuse_iwrap_structures = true       // reuse similar interface/struct definitions in iwrap
       }
       
       // jspec output parameters
@@ -137,6 +139,10 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **bbv5_timeout_input** (type=boolean, default=false): if true, a 12b input port(s) is added to the driving module for each region specified as external(BBV5_16).  This allows bbv5 ring transaction timeouts to be set via RTL or a configuration field.
 
 **include_default_coverage** (type=boolean, default=true): if true, toggle cover points will be added to the rtl for each interrupt and counter increment/decrement input pin in the generated register module.
+
+**pulse_intr_on_clear** (type=boolean, default=false): if true, generated interrupt output signals will pulse low for a single cycle if any child interrupt in its intr tree is cleared.
+
+**reuse_iwrap_structures** (type=boolean, default=false): if true, only unique interface/struct definitions will be generated and these will be reused as appropriate in the generated iwrap module. Unique structures will be named using their component name (if it exists and results in a unique structure in the output) - otherwise, the structure will be named using its instance path.   By default, new structure definitions are generated for each rdl instance having **use_new_interface** or **use_new_struct** specified, even if some are equivalent. 
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
