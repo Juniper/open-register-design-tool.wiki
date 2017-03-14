@@ -7,7 +7,7 @@ Several ordt parameters can be specified to control jspec output. These include:
 **add_js_include** (type=string, default=null): if specified, a #include of the given file will be added to jspec output. Multiple add_js_includes are allowed.
 
 ---
-####Rdl property translation to jspec output
+#### Rdl property translation to jspec output
 
 SystemRDL properties are converted to jsec as follows:
 
