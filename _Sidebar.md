@@ -13,4 +13,5 @@
 - [[UVM Model Output]]  
 - [[SystemRDL Output]]  
 - [[JSpec Output]]  
+- [[C++ Model Outputs|Cpp-Model-Outputs]]
 - [[Other Outputs]]  
