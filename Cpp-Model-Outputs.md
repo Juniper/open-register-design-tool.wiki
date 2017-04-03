@@ -6,7 +6,7 @@ Ordt supports generation of two different C++ model types.  The first (using the
 
 Specifying the **-cppmod** option on the command line will generate a C++ register model representing the device and write hpp and cpp files to the specified directory.  Register information is accessible via a processor-like read/write api specifying an address and data as appropriate, as well as by directly accessing register field variables.  A register-level mutex is supported to allow management of concurrent access from the write api (automatic lock/unlock on write) and field modifications (manual register lock required to modify).  
 
-An example Makefile for building a basic test (main.cpp) is shown below...
+An example Makefile for building a basic test (main.cpp) using clang is shown below...
 
      objects = main.o ordt_pio.o ordt_pio_common.o
      
@@ -95,4 +95,5 @@ The main.cpp file showing simple model access...
 
 ***
 
-TBD
+Specifying the **-cppdrvmod** option on the command line... TBD
+The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to cover multiple versions of a register space in a single model (overlay option is currently only active when **-cppdrvmod** output is specified).
