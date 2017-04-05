@@ -223,3 +223,28 @@ The main.cpp file showing simple model access...
 	}
 Results in the following output...
 
+	----------- get register address using an invalid tag, path: bad_path.bad_path2[2].reg
+	--> invalid tag: badtag
+	rc=2, addr=0x0
+	----------- read tags defined in this model
+	tag idx=0, tag=foo
+	tag idx=1, tag=v2
+	----------- get register address using root tag, path: bad_path.bad_path2[2].reg
+	--> unable to find child bad_path2 in regset foo
+	rc=8, addr=0x0
+	----------- get register address using second tag, path: bad_path.bad_path2[2].reg
+	--> unable to find child bad_path2 in regset foo
+	rc=8, addr=0x0
+	----------- get register address using root tag, path: foo.first_rf.base_reg3
+	rc=0, addr=0x8
+	----------- get register address using second tag, path: foo.first_rf.base_reg3
+	rc=0, addr=0x14
+	----------- show fields in this register
+	name=fld1, idx=0, width=a, read=1, write=1
+	name=fld2, idx=f, width=1, read=1, write=1
+	name=fld3, idx=19, width=1, read=1, write=1
+	----------- get register address using root tag, path: foo.first_rf.new_reg1
+	--> unable to find child new_reg1 in regset first_rf
+	rc=8, addr=0x0
+	----------- get register address using second tag, path: foo.first_rf.new_reg1
+	rc=0, addr=0x8
