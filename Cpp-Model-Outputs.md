@@ -1,9 +1,13 @@
-### C++ models
+## C++ models
 
-Ordt supports generation of two different C++ model types.  The first (using the **-cppmod** command line option) is a representation of the register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The second (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a string register path string into an address.
+Ordt supports generation of two different C++ model types.  The first (using the **-cppmod** command line option) is a representation of the device register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The second (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a string register path string into an address.
+
+Note: this page reflects code in version 170405.01
 
 ***
 ***
+
+### C++ Device Model
 
 Specifying the **-cppmod** option on the command line will generate a C++ register model representing the device and write hpp and cpp files to the specified directory.  Register information is accessible via a processor-like read/write api specifying an address and data as appropriate, as well as by directly accessing register field variables.  A register-level mutex is supported to allow management of concurrent access from the write api (automatic lock/unlock on write) and field modifications (manual register lock required to modify).  
 
@@ -113,6 +117,109 @@ As shown in the example above, the model read/write api uses the ordt_data type 
 ***
 ***
 
-Specifying the **-cppdrvmod** option on the command line... TBD
+### C++ Driver Model
 
-The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to cover multiple versions of a register space in a single model (overlay option is currently only active when **-cppdrvmod** output is specified).
+Specifying the **-cppdrvmod** option on the command line creates a C++ register model that can convert a specified path string into an address as well as return basic field info.
+
+The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to allow multiple versions of a register space in a single model while reusing common structures (the overlay option is currently only active when **-cppdrvmod** output is specified).
+
+As an example, consider the following two rdl files with minor differences:
+[[images/overlay_diff.png]]
+
+Running the following ordt command...
+
+     ordt -cppdrvmod output_cppdrv -overlay v2 file2.rdl file1.rdl
+Results in the following console output
+
+     Open Register Design Tool, version=170405.01, input=...file1.rdl
+     Ordt: building C++ driver model...
+     *** INFO ***: Overlay 0 total processed instances=9, unique instances=6, duplicate instances=3
+     Ordt: processing overlay file ...file2.rdl...
+     *** INFO ***: Overlay 1 total processed instances=10, unique instances=3, duplicate instances=7
+     Ordt: writing C++ driver model file output_cppdrv/ordt_pio_common.hpp...
+     Ordt: writing C++ driver model file output_cppdrv/ordt_pio_common.cpp...
+     Ordt: writing C++ driver model file output_cppdrv/ordt_pio_drv.hpp...
+     Ordt: writing C++ driver model file output_cppdrv/ordt_pio_drv.cpp...
+     Ordt complete Wed Apr 05 12:40:25 EDT 2017
+Note that the second file processes one additional instance (new_reg1) and adds only 3 unique instances to the model (new_reg1 and its parent register sets).
+
+An example Makefile for building a basic test (main.cpp) using clang is shown below...
+
+     objects = main.o ordt_pio_drv.o ordt_pio_common.o
+     
+     ccomp = clang++ -c -Wall -std=c++11 -stdlib=libc++
+     
+     runtest : $(objects) 
+     	clang++ -stdlib=libc++ -o runtest $(objects) 
+     
+     main.o : main.cpp ordt_pio_drv.hpp ordt_pio_common.hpp
+     	$(ccomp) main.cpp
+     
+     ordt_pio_drv.o : ordt_pio_drv.cpp ordt_pio_drv.hpp ordt_pio_common.hpp
+     	$(ccomp) -D ORDT_PIO_DRV_VERBOSE ordt_pio_drv.cpp
+     
+     ordt_pio_common.o : ordt_pio_common.cpp ordt_pio_common.hpp
+     	$(ccomp) ordt_pio_common.cpp
+     
+     clean :
+     	rm runtest $(objects) 
+
+The main.cpp file showing simple model access...
+
+	// main.cpp
+	#include <iostream>
+	#include <string>
+	#include "ordt_pio_common.hpp"  // common classes
+	#include "ordt_pio_drv.hpp"  // defines model classes
+	
+	int main()
+	{
+	
+	  // --- access model using get_address call
+	
+	  ordt_drv_root root; // root node of model
+	  int rc = 0;
+	  uint64_t address = 0;
+	  std::list<ordt_drv_field> fields;
+	
+	  std::string path = "bad_path.bad_path2[2].reg";
+	  std::cout << "----------- get register address using an invalid tag, path: " << path << '\n';
+	  rc = root.get_address("badtag", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  std::cout << "----------- read tags defined in this model" << '\n';
+	  std::vector<std::string> tags = root.get_tags();
+	  for (int i=0; i<tags.size(); i++) std::cout << "tag idx=" << i << ", tag=" << tags.at(i) << '\n';
+	
+	  std::cout << "----------- get register address using root tag, path: " << path << '\n';
+	  rc = root.get_address("foo", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  std::cout << "----------- get register address using second tag, path: " << path << '\n';
+	  rc = root.get_address("v2", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  path = "foo.first_rf.base_reg3";
+	  std::cout << "----------- get register address using root tag, path: " << path << '\n';
+	  rc = root.get_address("foo", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  std::cout << "----------- get register address using second tag, path: " << path << '\n';
+	  rc = root.get_address("v2", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  std::cout << "----------- show fields in this register" << '\n';
+	  for (auto &fld: fields) std::cout << "name=" << fld.m_name << ", idx=" << fld.m_loidx << ", width=" << fld.m_width << ", read=" << fld.m_readable << ", write=" << fld.m_writeable << '\n';
+	
+	  path = "foo.first_rf.new_reg1";
+	  std::cout << "----------- get register address using root tag, path: " << path << '\n';
+	  rc = root.get_address("foo", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	
+	  std::cout << "----------- get register address using second tag, path: " << path << '\n';
+	  rc = root.get_address("v2", path, address, fields);
+	  std::cout << "rc=" << rc << ", addr=0x" << std::hex << address << '\n';
+	  return 0;
+	}
+Results in the following output...
+
