@@ -1,6 +1,6 @@
 ## C++ models
 
-Ordt supports generation of two different C++ model types.  The first (using the **-cppmod** command line option) is a representation of the device register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The second (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a string register path string into an address.
+Ordt supports generation of two different C++ model types.  The first (using the **-cppmod** command line option) is a representation of the device register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The second (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a register path string into an address.
 
 Note: this page reflects code in version 170405.01
 
