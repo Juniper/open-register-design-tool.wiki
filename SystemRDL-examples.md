@@ -1,4 +1,4 @@
-##Some SystemRDL examples showing hw ports generated
+## Some SystemRDL examples showing hw ports generated
 
 ### Simple configuration registers
 [[images/rdl_examples/basic_config.png]]
