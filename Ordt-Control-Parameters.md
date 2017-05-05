@@ -19,18 +19,18 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       // rdl input parameters  
       input rdl {
       	process_component = "comp_name"     // process this component
-        resolve_reg_category = true         // try to determine category from rdl properties if not specified
+      	resolve_reg_category = true         // try to determine category from rdl properties if not specified
       }
       
       // systemverilog output parameters
       output systemverilog {
       	leaf_address_size = 40              // leaf address bits
-        root_decoder_interface = ring16     // parallel | leaf | serial8 | ring8 | ring16 | ring32
-        secondary_decoder_interface = serial8  // none | parallel | serial8 | ring8 | ring16 | ring32 | engine1
-        secondary_base_address = 0x40       // base address as viewed by secondary decoder interface 
-        secondary_low_address = 0x50        // low valid address on secondary decoder interfaces
-        secondary_high_address = 0x5f       // high valid address on secondary decoder interfaces
-        secondary_on_child_addrmaps = true  // add secondary interface to child decoders also
+      	root_decoder_interface = ring16     // parallel | leaf | serial8 | ring8 | ring16 | ring32
+      	secondary_decoder_interface = serial8  // none | parallel | serial8 | ring8 | ring16 | ring32 | engine1
+      	secondary_base_address = 0x40       // base address as viewed by secondary decoder interface 
+      	secondary_low_address = 0x50        // low valid address on secondary decoder interfaces
+      	secondary_high_address = 0x5f       // high valid address on secondary decoder interfaces
+      	secondary_on_child_addrmaps = true  // add secondary interface to child decoders also
       	base_addr_is_parameter = false      // base address parameter will be added to top module
       	module_tag = "_version1"            // tag to be added to generated module names
       	use_gated_logic_clock = false       // use separate gated clock for registers
@@ -44,19 +44,21 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	include_default_coverage = true     // include default cover points in rtl
       	pulse_intr_on_clear = true          // pulse interrupt output low if any child in intr tree is cleared
       	reuse_iwrap_structures = true       // reuse similar interface/struct definitions in iwrap
+      	optimize_parallel_externals = true  // eliminate nack/size/r/w io where possible in parallel external intfs
+      	use_async_resets = true             // registers will use asynchronous reset
       }
       
       // jspec output parameters
       output jspec {
-      	root_regset_is_instanced = true   // instance the root or make it a typedef?
-      	add_js_include = "/dir/foo.bar"   // add an include for this file in jspec output 
+      	root_regset_is_instanced = true     // instance the root or make it a typedef?
+      	add_js_include = "/dir/foo.bar"     // add an include for this file in jspec output 
       }
       
       // rdl output parameters  
       output rdl {
-      	root_component_is_instanced = true   // instance the root addrmap/regset or make it a comp definition (not if multi-typedef)?
-      	output_jspec_attributes = true       // pass attribute definitions from jspec input as-is
-      	no_root_enum_defs = true             // do not output any enum components defined at root level
+      	root_component_is_instanced = true  // instance the root addrmap/regset or make it a comp definition (not if multi-typedef)?
+      	output_jspec_attributes = true      // pass attribute definitions from jspec input as-is
+      	no_root_enum_defs = true            // do not output any enum components defined at root level
       }
       
       // reglist output parameters
@@ -77,9 +79,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       }
       
       annotate {
-        set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all matching register sets
-        set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
-        set_field_property cppmod_prune = "true" instances "field_name" // set parameter on all matching fields
+      	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all matching register sets
+      	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
+      	set_field_property cppmod_prune = "true" instances "field_name" // set parameter on all matching fields
       }
 
 ## Global parameters
@@ -143,6 +145,10 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **pulse_intr_on_clear** (type=boolean, default=false): if true, generated interrupt output signals will pulse low for a single cycle if any child interrupt in its intr tree is cleared.
 
 **reuse_iwrap_structures** (type=boolean, default=false): if true, only unique interface/struct definitions will be generated and these will be reused as appropriate in the generated iwrap module. Unique structures will be named using their component name (if it exists and results in a unique structure in the output) - otherwise, the structure will be named using its instance path.   By default, new structure definitions are generated for each rdl instance having **use_new_interface** or **use_new_struct** specified, even if some are equivalent. 
+
+**optimize_parallel_externals** (type=boolean, default=false, added 170504.01): if true, logic will be added to eliminate nack/size/r/w IO of external register regions specified as PARALLEL type.  The optimization will only occur for regions containing a set of same-sized registers with no address gaps between registers.  In these cases, nack of out of range address accesses, read of WO, and write of RO will be handled internally.
+
+**use_async_resets** (type=boolean, default=false, added 170504.01): if true, generated registers will use asynchronous resets.
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
