@@ -1,4 +1,4 @@
-Download Ordt.jar from the [release area](https://github.com/Juniper/open-register-design-tool/releases) or create a runnable jar from source.
+Download Ordt.jar from the [release area](https://github.com/Juniper/open-register-design-tool/releases) or [[create a runnable jar from source|Building-Ordt-from-source]].
 
 Running **ordt** requires Java version 1.7 or higher.  
 
@@ -42,3 +42,17 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 
 **Create text register list and xml document from rdl input:**
 > ordt -reglist reglist.txt –xml reginfo.xml simple.rdl
+
+ 
+## Input file pre-processors
+Ordt does not natively support rdl or js input file pre-processing.  In more complex design flows, it is very useful to include input files hierarchically, define macros, and selectively control input processing using variables.  A variety of text preprocessing packages are available to support some/all of these functions - a few are listed below for reference, but these have not been verified to interoperate with ordt:
+
+- vpp -  https://www.beyond-circuits.com/wordpress/vpp-pl-man-page/ *
+- gcc - https://logological.org/gpp 
+- xpp - http://www.cross-browser.com/x/docs/xpp_reference.php 
+- vbpp - https://github.com/balanx/vbpp 
+- perlpp - https://github.com/MegabytePhreak/rdl/tree/master/perlpp 
+- ep3 - http://search.cpan.org/~mykl/Text-EP3-1.10/lib/Text/EP3.pm 
+- preprocess - https://pypi.python.org/pypi/preprocess/1.1.0 
+
+\* - used by at least one ordt user
