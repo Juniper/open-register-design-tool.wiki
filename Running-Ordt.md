@@ -43,7 +43,7 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 **Create text register list and xml document from rdl input:**
 > ordt -reglist reglist.txt –xml reginfo.xml simple.rdl
 
- 
+----
 ## Input file pre-processors
 Ordt does not natively support rdl or js input file pre-processing.  In more complex design flows, it is very useful to include input files hierarchically, define macros, and selectively control input processing using variables.  A variety of text preprocessing packages are available to support some/all of these functions - a few are listed below for reference, but these have not been verified to interoperate with ordt:
 
