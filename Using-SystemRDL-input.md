@@ -21,7 +21,7 @@ Several SystemRDL features are not implemented in the current version Ordt.  The
 
 * Overlapping/alias field definitions for a register
 
-* Perl and verilog RDL preprocessors as defined in the SystemRDL 1.0 standard.  Beyond the basic verilog and C preprocessors, there are a variety of perl and python based file preprocessor tools available to perform this function.
+* Perl and verilog RDL preprocessors as defined in the SystemRDL 1.0 standard.  Beyond the basic verilog and C preprocessors, there are a variety of perl and python based file preprocessor tools available to perform this function (see [[here|Running-Ordt#input-file-pre-processors]]).
 
 ### Unimplemented SystemRDL Keywords
 The following SystemRDL keywords are not currently supported by Ordt:
