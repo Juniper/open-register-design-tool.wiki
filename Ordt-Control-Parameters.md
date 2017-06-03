@@ -85,7 +85,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       }
 
 ## Global parameters
-**min_data_size** (type=int, default=32):  minimum register width of this block in bits.  Defines the minimum register size and minimum sized read/write transaction possible from the leaf.
+**min_data_size** (type=int, default=32):  minimum allowed register width in bits.  Defines the allowed range of register sizes (**min_data_size** to **min_data_size**\*16).  **min_data_size** defines the base word size that will be used for decoder transactions - byte address lsbs below this size will be discarded.
 
 **base_address** (type=address, default=0x0):  base address whose upper bits will be used to determine if the address sent to the rdl generated decoder is valid.  A compare with this address will generate the accept/reject signals returned to the leaf (unlike the jspec generated code, an address matching the base address but not matching a decoder address will NOT generate reject to the leaf - rdl generated code will generate accept and return a nack in this case).  The base address will also be passed to the generated uvm model.
 
