@@ -42,7 +42,7 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 **Create register rtl and uvm model from rdl input:**
 > ordt -systemverilog rtlout.sv –uvmregs uvmout.sv –uvmregspkg uvmpkg.sv simple.rdl
 
-**Create register rtl from rdl input using a parameter file:**
+**Create register rtl from rdl input using a parameter file:** (see [[here|Ordt-control-parameters]] for more info on ordt control parameters)
 > ordt -systemverilog rtlout.sv –parms ordt.parms simple.rdl
 
 **Convert jspec to rdl:**
@@ -53,9 +53,9 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 
 ----
 ## Input file pre-processors
-Ordt does not natively support rdl or js input file pre-processing.  In more complex design flows, it is very useful to include input files hierarchically, define macros, and selectively control input processing using variables.  A variety of text preprocessing packages are available to support some/all of these functions - a few are listed below for reference, but these have not been verified to interoperate with ordt:
+Ordt does not natively support pre-processing of rdl or js input files.  In more complex design flows, it is very useful to include input files hierarchically, define macros, and selectively control input processing using variables.  A variety of 3rd party text preprocessing packages are available to support some/all of these functions - a few are listed below for reference, but these have not been verified to interoperate with ordt:
 
-- vpp -  https://www.beyond-circuits.com/wordpress/vpp-pl-man-page/ *
+- vpp -  https://www.beyond-circuits.com/wordpress/vpp-pl-man-page *
 - gcc - https://logological.org/gpp 
 - xpp - http://www.cross-browser.com/x/docs/xpp_reference.php 
 - vbpp - https://github.com/balanx/vbpp 
