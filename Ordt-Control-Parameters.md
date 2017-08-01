@@ -2,7 +2,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
       // global parameters
       global {
-      	min_data_size = 32          // base reg size
+      	min_data_size = 32          // sets allowed register sizes range (min_data_size to 16*min_data_size)
       	base_address = 0x80000000   // block base address
       	use_js_address_alignment = true      // align per jspec reg array and register_set rules
       	suppress_alignment_warnings = true   // inhibit register/regfile base address alignment messages
@@ -20,6 +20,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       input rdl {
       	process_component = "comp_name"     // process this component
       	resolve_reg_category = true         // try to determine category from rdl properties if not specified
+      	restrict_defined_property_names = true  // user defined rdl properties should always start with 'p_'
+      	default_rw_hw_access = true  // default field hw access is rw rather than r
       }
       
       // systemverilog output parameters
@@ -46,6 +48,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	reuse_iwrap_structures = true       // reuse similar interface/struct definitions in iwrap
       	optimize_parallel_externals = true  // eliminate nack/size/r/w io where possible in parallel external intfs
       	use_async_resets = true             // registers will use asynchronous reset
+      	nack_partial_writes = true          // issue nack for writes of size less than target
+      	write_enable_size = 0               // size of data affected by each write enable in bits
       }
       
       // jspec output parameters
@@ -76,8 +80,16 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	include_address_coverage = true        // include address coverage in model
       	max_reg_coverage_bins = 64             // limit address coverage bins for replicated regs
       	reuse_uvm_classes = true               // allow reuse of register and block classes in model
+      	skip_no_reset_db_update = false        // bypass uvm_resource_db update for fields with no reset
+      	uvm_model_mode = translate1            // set uvm model type (heavy | lite1 | translate1)
+      	regs_use_factory = true                // registers will be created by and registered with the factory
       }
       
+      // xml output parameters
+      output xml {
+      	include_field_hw_info = true          // include field hw characteristics 
+      }
+            
       annotate {
       	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all matching register sets
       	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
@@ -103,7 +115,13 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **process_typedef** (type=string, default=null): Ordt assumes an instanced root level in jspec input files by default.  If only specific typedefs are needed from the input jspec file, this parameter will indicate a root level typedef to be processed by ordt.  Multiple process_typedef statements can be provided to convert several jspec typedefs to rdl.  Use of multiple process_typedef parameters is not intended for generation of ordt output types other than rdl.
 
 ## Rdl input parameters
-**process_component** (type=string, default= null):  Similar to the process_typedef property for jspec, allows only rdl rool level components having the specified name to be processed.
+**process_component** (type=string, default=null):  Similar to the process_typedef property for jspec, allows only rdl root level components having the specified name to be processed.
+
+**resolve_reg_category** (type=boolean, default=true): assign register categories from rdl properties if not specified.
+
+**restrict_defined_property_names** (type=boolean, default=true):  if true, user defined rdl property names will be restricted to start with 'p_'.  This eases identification of user properties and helps avoid name collisions in generated output.
+
+**default_rw_hw_access** (type=boolean, default=false, added 170714.01): if true, default field hw access will be rw rather than r
 
 ## Systemverilog output parameters
 **root_decoder_interface** (value=[parallel|leaf|serial8|ring8/16/32], default=leaf):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be leaf type, The parallel type provides a generic parallel data read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8 bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring8/16/32 modes generate a 8/16/32 bit data interface that supports multiple client decoders attached as a ring.  The ring8/16/32 modes are compatible with their corresponding external(SERIAL8/16/32_Dn) interface types that can be specified on a parent decoder.   
@@ -130,7 +148,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **gated_logic_access_delay** (type=int, default=5): if **use_gated_logic_clock** is specified, incoming read/write transactions will be delayed internally by the specified number of clock cycles.  Intent of this delay is to allow clocks from external clock gate controlled by the decoder to stabilize before driving register logic.    
    
-**always_generate_iwrap** (type= boolean, default= false):  By default a wrapper module creating systemverilog interface encapsulations will only be created if the use_new_interface or use_interface properties are specified in rdl.  Setting this property true will always create the interface wrapper module. 
+**always_generate_iwrap** (type= boolean, default= false):  By default a wrapper module creating systemverilog interface or struct encapsulations will only be created if the use_interface or use_struct properties are specified in rdl.  Setting this property true will always create the interface wrapper module refgardless of rdl properties. 
 
 **suppress_no_reset_warnings** (type=boolean, default=false):  inhibit warning messages for fields that have no reset value assigned.
 
@@ -149,6 +167,10 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **optimize_parallel_externals** (type=boolean, default=false, added 170504.01): if true, logic will be added to eliminate nack/size/r/w IO of external register regions specified as PARALLEL type.  The optimization will only occur for regions containing a set of same-sized registers with no address gaps between registers.  In these cases, nack of out of range address accesses, read of WO, and write of RO will be handled internally.
 
 **use_async_resets** (type=boolean, default=false, added 170504.01): if true, generated registers will use asynchronous resets.
+
+**nack_partial_writes** (type=boolean, default=false, added 170725.01): if true, writes of word size size less than the target register will result in a nack.  By default, such transactions are ack'd and rely on validation of the returned size by the controller for detection.  No changes are made to internal register state when a partial write occurs.
+
+**write_enable_size** (type=int, default=0, added 170727.01): if non-zero, write enable inputs will be added to the decoder such that every **write_enable_size** bit slice of the write data is restricted to only allow write modifications when its corresponding enable is set.  Enable inputs are only generated if either the primary or secondary decoder interface type is parallel. 
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
@@ -173,6 +195,12 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **reuse_uvm_classes** (type=boolean, default=false):  If specified, uvm block and register classes with similar properties (excluding parent/ancestor derived info) will be reused in the generated uvm model.  This can significantly reduce the number of unique classes defined in the model (the class instance count remains the same).
 
+**skip_no_reset_db_update** (type=boolean, default=true, added=170613.01):  if true, the uvm_resource_db update of NO_REG_HW_RESET_TEST for fields with no defined reset will be bypassed.  This improves uvm model build performance.
+
+**uvm_model_mode** (type=[heavy|lite1], default=heavy):  Sets teh type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple api is sufficient.
+
+**regs_use_factory** (type=boolean, default=false):  if true, uvm registers will be created by and registered with the factory
+
 ## Register list output parameters
 **display_external_regs** (type=boolean, default=true):  If true, external registers are included in output.
 
@@ -180,4 +208,14 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **match_instance** (type=string, default=null):  If specified, output will only include registers with names containing the given string. 
 
-**show_fields** (type=boolean, default=false):  If true,  field info for each register will also be included in the output.
+**show_fields** (type=boolean, default=false):  If true, field info for each register will also be included in the output.
+
+## XML output parameters
+**include_field_hw_info** (type=boolean, default=true, added=170718.01):  If true, xml output will include rdl field property info used for rtl generation. 
+            
+## Model annotation commands
+At times, it is helpful to be able to set design properties outside of the rdl or jsec source definition.  The annotation commands (**set_regset_propety**, **set_reg_property**, **set_fieldset_property**, set_field_property**) provide a means to modify properties on components or instances of the specified type with the specified name.  Examples... 
+
+      	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all register set components named assist_engine_1
+      	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all register instances having path foo.bar.*
+ 
