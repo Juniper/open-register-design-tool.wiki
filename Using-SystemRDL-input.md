@@ -95,21 +95,26 @@ The **external_decode** keyword is added to identify external address regions th
 ---
 #### external type modifier support added
 
-External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE)** where currently allowed values of type are:
+External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE \<options\>)** where currently allowed values of type are:
 
-**PARALLEL** – parallel data read/write interface
+**PARALLEL** – parallel data read/write interface.  
+Options: **opt=**(YES|NO|KEEP_NACK) - determines if external IO will be optimized to remove unnecessary ports based on register read/write access settings (ie, if sw read-only, no write IO are added).  For designs with hierarchical decoders attached to an external interface it is generally necessary to retain all IOs (ie opt=NO).  Default behavior for optimization is set by the  **optimize_parallel_externals** systemverilog output parameter.  The KEEP_NACK option will optimize all IO as appropriate except nack. 
 
 **BBV5_16** – interface to pio version 5 backbone root module supporting 16b data rings
 
 **SRAM** – simplified interface supporting only a single data width and contiguous addresses
 
-**SERIAL8_D**n – 8 bit point to point data interface (n specifies additional cycle delay to/from ring master)
+**SERIAL8** – 8 bit point to point data interface.  
+Options: dly=N - sets the number of additional delay stages that will be added to/from master.
 
-**RING8_D**n – 8 bit ring interface (n specifies additional cycle delay to/from ring master)
+**RING8** – 8 bit ring interface.  
+Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
 
-**RING16_D**n – 16 bit ring interface (n specifies additional cycle delay to/from ring master)
+**RING16** – 16 bit ring interface.  
+Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
 
-**RING32_D**n – 32 bit ring interface (n specifies additional cycle delay to/from ring master)
+**RING32** – 32 bit ring interface.  
+Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
 
 The following table shows a comparison of external interface type features:
 [[images/ordt_ext_type_table.png]]
@@ -177,12 +182,12 @@ For example:
 Ordt adds the following rdl properties:
 
 ---
-#### category, sub_category, js_attributes properties added:
+#### category, sub_category, js_* properties added:
 * The register **category** and field **sub_category** properties are added for jspec flow compatibility.  Settings for these properties will be passed to jspec, xml, and uvm model outputs, but will have no effect on generated RTL. 
 
 * The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
 
-* The **js_macro_name**, **js_macro_mode**, js_namespace** properties is added to insure jspec attribute settings are preserved when converting between rdl and jspec.  These properties allow a string values to be set in rdl that will be passed as-is to generated jspec output, but will have no effect on other generated outputs, including RTL.
+* The **js_macro_name**, **js_macro_mode**, and **js_namespace** properties is added to insure jspec attribute settings are preserved when converting between rdl and jspec.  These properties allow a string value to be set in rdl that will be passed as-is to generated jspec output, but will have no effect on other generated outputs, including RTL.
 
 ---
 #### fieldstructwidth property added
