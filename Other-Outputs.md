@@ -16,4 +16,4 @@ Specifying the **-reglist** option on the command line will generate a text list
 
 ### Other outputs
 
-Outputs to generate verilog, a simple testbench for generated register rtl, ralf, and json also exist in various states of completeness/usefulness.
+Outputs to generate verilog, rtl, ralf, and json also exist in various states of completeness/usefulness.
