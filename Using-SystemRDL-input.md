@@ -182,6 +182,8 @@ Ordt adds the following rdl properties:
 
 * The **js_attributes** property is added to insure jspec attribute setting are preserved when converting between rdl and jspec (as can occur multiple times in an automated flow).  **js_attributes** string values set in rdl will be passed along to generated jspec output as-is, but will have no effect on other generated outputs, including RTL.  If **js_attributes** is defined for a register, this will override automatic calculation of jspec attributes settings from other rdl properties.
 
+* The **js_macro_name**, **js_macro_mode**, js_namespace** properties is added to insure jspec attribute settings are preserved when converting between rdl and jspec.  These properties allow a string values to be set in rdl that will be passed as-is to generated jspec output, but will have no effect on other generated outputs, including RTL.
+
 ---
 #### fieldstructwidth property added
 
