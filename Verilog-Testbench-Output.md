@@ -59,7 +59,7 @@ Bench and register logic is generated via...
 
 Compile and run of the code (using Icarus in this case) results in...
 
-        $ iverilog bench.v output.v
+        $ iverilog bench.v regs.v
         $ vvp a.out
          << Starting the Simulation >>
         VCD info: dumpfile test.vcd opened for output.
