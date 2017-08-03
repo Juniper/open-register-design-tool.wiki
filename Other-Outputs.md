@@ -1,6 +1,6 @@
 ### XML
 
-Specifying the **-xml** option on the command line will generate an xml description of the register set.  The xml format is unique to ordt.
+Specifying the **-xml** option on the command line will generate an xml description of the register set.  The xml format is unique to ordt. XML output options are [[here|Ordt-Control-Parameters#xml-output-parameters]].
 
 ### Text listing
 
