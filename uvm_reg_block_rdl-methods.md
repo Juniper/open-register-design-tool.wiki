@@ -1,4 +1,4 @@
-##uvm_reg_block_rdl class methods
+## uvm_reg_block_rdl class methods
 
 **uvm_reg_block_rdl** extends the **uvm_reg_block** class to add rdl addrmap indication and functionality to build hierarchical RTL signal names from the UVM model.
 
