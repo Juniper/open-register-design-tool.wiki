@@ -1,4 +1,4 @@
-##uvm_reg_rdl class methods
+## uvm_reg_rdl class methods
 
 **uvm_reg_rdl** extends the **uvm_reg** class to add functionality for controlling test, managing interrupt tree hierarchy, and building hierarchical RTL signal names from the UVM model.
 
