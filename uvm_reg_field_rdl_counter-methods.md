@@ -1,8 +1,8 @@
-##uvm_reg_field_rdl_counter class methods
+## uvm_reg_field_rdl_counter class methods
 
 **uvm_reg_field_rdl_counter** extends the **uvm_reg_field_rdl** class to add functionality for querying rdl counter field properties and building hierarchical RTL signal names from the UVM model.
 
-###Methods:
+### Methods:
 
 ---
 function uvm_reg_data_t **get_accum_value()**
