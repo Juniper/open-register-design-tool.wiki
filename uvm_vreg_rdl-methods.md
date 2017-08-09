@@ -1,8 +1,8 @@
-##uvm_vreg_rdl class methods
+## uvm_vreg_rdl class methods
 
 **uvm_vreg_rdl** extends the **uvm_vreg** class to add functionality for controlling test as well as adding a default reset value for each vreg and a data staging array that allows a lightweight mirroring scheme to be implemented.
 
-###Methods:
+### Methods:
 
 ---
 function void **set_reg_test_info()**
