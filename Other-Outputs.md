@@ -1,8 +1,4 @@
-### XML
-
-Specifying the **-xml** option on the command line will generate an xml description of the register set.  The xml format is unique to ordt. XML output options are [[here|Ordt-Control-Parameters#xml-output-parameters]].
-
-### Text listing
+### Text listing of registers
 
 Specifying the **-reglist** option on the command line will generate a text listing of all registers.  Note that the generated register listing is completely unrolled including replicated registers/register sets, so output can be quite large.  Several ordt control parameters effect the output listing:
 
