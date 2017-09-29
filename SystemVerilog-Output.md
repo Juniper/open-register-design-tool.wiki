@@ -1,6 +1,7 @@
 * [[SystemVerilog output structure and interface encapsulation|SystemVerilog-Output#systemverilog-output-structure]]  
   * [[External registers and decoder hierarchy|Options-affecting-RTL-structure]]  
-  * [[Decoder interface types|Decoder-and-child-region-interface-options]]  
+  * [[Decoder interface types|Decoder-and-child-region-interface-options]]
+    * [[Example rdl showing use of different decoder interfaces|Hierarchical-decoder-example]]  
   * [[Secondary uP interfaces|Decoder-and-child-region-interface-options#secondary-up-interfaces]]  
 * [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-io]]  
   * [[Parallel|SystemVerilog-Output#parallel-processor-interface]] interface  
