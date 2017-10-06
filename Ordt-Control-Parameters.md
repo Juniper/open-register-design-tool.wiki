@@ -197,9 +197,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **skip_no_reset_db_update** (type=boolean, default=true, added=170613.01):  if true, the uvm_resource_db update of NO_REG_HW_RESET_TEST for fields with no defined reset will be bypassed.  This improves uvm model build performance.
 
-**uvm_model_mode** (type=[heavy|lite1], default=heavy):  Sets teh type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple api is sufficient.
+**uvm_model_mode** (type=[heavy|lite1], default=heavy, added 170710.01):  Sets teh type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple api is sufficient.
 
-**regs_use_factory** (type=boolean, default=false):  if true, uvm registers will be created by and registered with the factory
+**regs_use_factory** (type=boolean, default=false, added 170727.01):  if true, uvm registers will be created by and registered with the factory
 
 ## Register list output parameters
 **display_external_regs** (type=boolean, default=true):  If true, external registers are included in output.
