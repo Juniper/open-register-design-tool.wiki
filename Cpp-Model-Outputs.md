@@ -1,6 +1,6 @@
 ## C++ models
 
-Ordt supports generation of two different C++ model types.  The first (using the **-cppmod** command line option) is a representation of the device register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The second (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a register path string into an address.
+Ordt supports generation of two different C++ model types.  The [[first|Cpp-Model-Outputs#c++device-model]] (using the **-cppmod** command line option) is a representation of the device register storage that can be accessed externally via an read/write address-data api and internally by direct access of field variables.  The [[second|Cpp-Model-Outputs#c++driver-model]] (using the **-cppdrvmod** command line option) models the external view of the register storage as seen from a driver and provides an api to convert a register path string into an address.
 
 Note: this page reflects code in version 170405.01
 
@@ -9,7 +9,8 @@ Note: this page reflects code in version 170405.01
 
 ### C++ Device Model
 
-Specifying the **-cppmod** option on the command line will generate a C++ register model representing the device and write hpp and cpp files to the specified directory.  Register information is accessible via a processor-like read/write api specifying an address and data as appropriate, as well as by directly accessing register field variables.  A register-level mutex is supported to allow management of concurrent access from the write api (automatic lock/unlock on write) and field modifications (manual register lock required to modify).  
+Specifying the **-cppmod** option on the command line will generate a C++ register model representing the device and write hpp and cpp files to the specified directory.  Register information is accessible via a processor-like read/write api specifying an address and data as appropriate, as well as by directly accessing register field variables.  A register-level mutex is supported to allow management of concurrent access from the write api (automatic lock/unlock on write) and field modifications (manual register lock required to modify). 
+[[images/ordt_cpp_mod_1.png]] 
 
 An example Makefile for building a basic test (main.cpp) using clang is shown below...
 
@@ -122,6 +123,7 @@ As shown in the example above, the model read/write api uses the ordt_data type 
 Specifying the **-cppdrvmod** option on the command line creates a C++ register model that can convert a specified path string into an address as well as return basic field info.
 
 The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to allow multiple versions of a register space in a single model while reusing common structures (the overlay option is currently only active when **-cppdrvmod** output is specified).
+[[images/ordt_cpp_mod_2.png]] 
 
 As an example, consider the following two rdl files with minor differences:
 [[images/overlay_diff.png]]
