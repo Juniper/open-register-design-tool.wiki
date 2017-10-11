@@ -2,15 +2,16 @@
   * [[External registers and decoder hierarchy|Options-affecting-RTL-structure]]  
   * [[Decoder interface types|Decoder-and-child-region-interface-options]]
     * [[Example rdl showing use of different decoder interfaces|Hierarchical-decoder-example]]  
+    * [[Decoder interface IO descriptions|SystemVerilog-Output#systemverilog-processor-io]]  
+      * [[Parallel|SystemVerilog-Output#parallel-processor-interface]] interface  
+      * [[Leaf|SystemVerilog-Output#leaf-processor-interface]] interface  
+      * [[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface  
+      * ([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces
   * [[Secondary uP interfaces|Decoder-and-child-region-interface-options#secondary-up-interfaces]]  
-* [[SystemVerilog processor to decoder IO info|SystemVerilog-Output#systemverilog-processor-io]]  
-  * [[Parallel|SystemVerilog-Output#parallel-processor-interface]] interface  
-  * [[Leaf|SystemVerilog-Output#leaf-processor-interface]] interface  
-  * [[8 bit serial|SystemVerilog-Output#8-bit-serial-interface]] interface  
-  * ([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces  
-* [[SystemVerilog generated register IO info|SystemVerilog-Output#systemverilog-internal-logic-io]]
-* [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]
-* [[Using a gated clock for register logic|SystemVerilog-Output#using-a-gated-logic-clock]]
+  * [[Wrapper module/Interface encapsulation|SystemVerilog-Output#optional-wrapper-module]]  
+  * [[Hardware side IO descriptions|SystemVerilog-Output#systemverilog-internal-logic-io]]
+  * [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]
+  * [[Using a gated clock for register logic|SystemVerilog-Output#using-a-gated-logic-clock]]
 
 ---
 ### SystemVerilog output structure
@@ -19,6 +20,9 @@ Ordt generates a module named _\<name\>\_pio_ for each addrmap specified in RDL.
 [[images/ordt_sv_blocks.png]]
 
 Nested addrmaps will result in cascaded _\<name\>\_pio_ modules.  More information on generated RTL structure can be found [[here|Options-affecting-RTL-structure]].
+   
+---
+### Optional wrapper module
 
 If **use_interface**, **use_struct**, **use_new_interface**, or **use_new_struct** properties are specified in rdl, a systemverilog wrapper module _\<name\>\_pio\_iwrap_ will be created to provide interface encapsulated IO. See [[here|Using-SystemRDL-input#use_new_interface-and-use_interface-properties-added]] for additional information.   
 
@@ -33,6 +37,7 @@ Ordt generates the following decoder module IO that will be driven by processor 
 The parallel interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = parallel**.
    
 [[images/ordt_default_io_table.png]]
+
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(PARALLEL)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a parallel processor interface._
 
 
@@ -41,11 +46,11 @@ The leaf interface type provides N bit parallel data buses for read/write transf
    
 [[images/ordt_leaf_io_table.png]]
 
-
 #### 8 bit serial interface
 The serial8 interface type provides a 8 bit data buses for read/write transfer.  Specify using **root_decoder_interface = serial8**.  
    
 [[images/ordt_serial8_io_table.png]]
+
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(SERIAL8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a serial8 processor interface._
 
 
@@ -53,6 +58,7 @@ _* IO direction is shown for the primary processor interface on a generated deco
 The ring8 interface type provides a 8 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring8**.  
    
 [[images/ordt_ring8_io_table.png]]
+
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring8 processor interface._
 
 
@@ -60,6 +66,7 @@ _* IO direction is shown for the primary processor interface on a generated deco
 The ring16 interface type provides a 16 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring16**.  
    
 [[images/ordt_ring16_io_table.png]]
+
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING16_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
 
@@ -67,6 +74,7 @@ _* IO direction is shown for the primary processor interface on a generated deco
 The ring32 interface type provides a 32 bit data buses for read/write transfer to multiple child decoders.  Specify using **root_decoder_interface = ring32**.  
    
 [[images/ordt_ring32_io_table.png]]
+
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING32_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
    
