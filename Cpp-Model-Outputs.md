@@ -124,10 +124,10 @@ As shown in the example above, the model read/write api uses the ordt_data type 
 
 Specifying the **-cppdrvmod** option on the command line creates a C++ register model that can convert a specified path string into an address as well as return basic field info.
 
-The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to allow multiple versions of a register space in a single model while reusing common structures (the overlay option is currently only active when **-cppdrvmod** output is specified).
-
 [[images/ordt_cpp_mod_2.png]] 
 
+
+The **-overlay** command line option can be used to overlay multiple input files in a single driver model with each accessible by tag/id.  The overlay option is intended to allow multiple versions of a register space in a single model while reusing common structures (the overlay option is currently only active when **-cppdrvmod** output is specified).
 
 As an example, consider the following two rdl files with minor differences:
 [[images/overlay_diff.png]]
