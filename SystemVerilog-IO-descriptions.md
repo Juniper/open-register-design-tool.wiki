@@ -3,7 +3,7 @@ Descriptions of both the processor-facing and internal-facing IO ports in the ge
 ---
 ### SystemVerilog processor IO
 
-Ordt generates the following decoder module IO that will be driven by processor logic.  7 processor interface forms are currently supported: parallel, leaf, ring8, ring16, ring32, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
+Ordt generates the following decoder module IO that will be driven by processor logic.  Several processor interface forms are currently supported: parallel, leaf, ring8, ring16, ring32, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
 
 
 #### Parallel processor interface
