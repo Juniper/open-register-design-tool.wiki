@@ -1,14 +1,7 @@
 ### Text listing of registers
 
 Specifying the **-reglist** option on the command line will generate a text listing of all registers.  Note that the generated register listing is completely unrolled including replicated registers/register sets, so output can be quite large.  Several ordt control parameters effect the output listing:
-
-**display_external_regs** (type= boolean, default=true): If true, external registers are included in output.
-
-**show_reg_type** (type= boolean, default=true): If true, an internal/external indication will be shown for each reg. Inhibiting this indication can be helpful in some cases when diffing reglists generated from various inputs.
-
-**match_instance** (type=string, default=null): If specified, output will only include registers with names containing the given string.
-
-**show_fields** (type= boolean, default= false): If true, field info for each register will also be included in the output.
+  * [[Register list output control parameters|Ordt-Control-Parameters#register-list-output-parameters]]  
 
 ### Other outputs
 
