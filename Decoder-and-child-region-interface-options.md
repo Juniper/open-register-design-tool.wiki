@@ -1,7 +1,14 @@
 ### Decoder and child region interface options
+
 [[images/sv_structure/if_types.png]]
 
-Example rdl showing use of different decoder interfaces is [[here|Hierarchical-decoder-example]].
+  * [[Example rdl showing use of different decoder interfaces|Hierarchical-decoder-example]]  
+  * [[Decoder interface IO descriptions|SystemVerilog-IO-Descriptions#systemverilog-processor-io]]  
+    * [[Parallel|SystemVerilog-IO-Descriptions#parallel-processor-interface]] interface  
+    * [[Leaf|SystemVerilog-IO-Descriptions#leaf-processor-interface]] interface  
+    * [[8 bit serial|SystemVerilog-IO-Descriptions#8-bit-serial-interface]] interface  
+    * ([[8|SystemVerilog-Output#8-bit-ring-interface]]/[[16|SystemVerilog-Output#16-bit-ring-interface]]/[[32|SystemVerilog-Output#32-bit-ring-interface]]) bit ring interfaces
+  * [[external keyword info|Using-SystemRDL-Input#external-type-modifier-support-added]]  
 
 ---
 ### Secondary uP interfaces
