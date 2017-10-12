@@ -1,4 +1,5 @@
 Ordt will generate a UVM register abstraction layer model (uvm_reg) from a register definition input if the **-uvmregs** parameter is included in the ordt command. An output file containing design-specific block, and register class definitions will be created and will reference a systemverilog package of design-independent classes derived from uvm_reg base classes.  The design-independent package can be optionally generated using the **–uvmregspkg** parameter. 
+  * [[UVM model output control parameters|Ordt-Control-Parameters#uvmregs-output-parameters]]  
 
 #### UVM model derived classes
 
