@@ -1,3 +1,5 @@
+Descriptions of both the processor-facing and internal-facing IO ports in the generated RTL output are shown below.
+
 ---
 ### SystemVerilog processor IO
 
@@ -21,7 +23,7 @@ The serial8 interface type provides a 8 bit data buses for read/write transfer. 
    
 [[images/ordt_serial8_io_table.png]]
 
-_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(SERIAL8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a serial8 processor interface._
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(SERIAL8)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a serial8 processor interface._
 
 
 #### 8 bit ring interface
@@ -29,7 +31,7 @@ The ring8 interface type provides a 8 bit data buses for read/write transfer to 
    
 [[images/ordt_ring8_io_table.png]]
 
-_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING8_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring8 processor interface._
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING8)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring8 processor interface._
 
 
 #### 16 bit ring interface
@@ -37,7 +39,7 @@ The ring16 interface type provides a 16 bit data buses for read/write transfer t
    
 [[images/ordt_ring16_io_table.png]]
 
-_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING16_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING16)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
 
 #### 32 bit ring interface
@@ -45,7 +47,7 @@ The ring32 interface type provides a 32 bit data buses for read/write transfer t
    
 [[images/ordt_ring32_io_table.png]]
 
-_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING32_Dn)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
+_* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(RING32)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module(s) using a ring16 processor interface._
 
    
 ---
