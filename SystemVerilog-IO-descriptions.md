@@ -5,6 +5,7 @@ Descriptions of both the processor-facing and internal-facing IO ports in the ge
 
 Ordt generates the following decoder module IO that will be driven by processor logic.  7 processor interface forms are currently supported: parallel, leaf, ring8, ring16, ring32, and serial8.  The type can be specified via the **root_decoder_interface** ordt parameter for systemverilog output.
 
+
 #### Parallel processor interface
 The parallel interface type provides N bit parallel data buses for read/write data transfer.  The data width is determined by the largest register in the region being addressed.  Specify using **root_decoder_interface = parallel**.
    
@@ -17,6 +18,7 @@ _* IO direction is shown for the primary processor interface on a generated deco
 The leaf interface type provides N bit parallel data buses for read/write transfer.  Specify using **root_decoder_interface = leaf**.  
    
 [[images/ordt_leaf_io_table.png]]
+
 
 #### 8 bit serial interface
 The serial8 interface type provides a 8 bit data buses for read/write transfer.  Specify using **root_decoder_interface = serial8**.  
