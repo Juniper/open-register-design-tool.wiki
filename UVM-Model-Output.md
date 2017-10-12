@@ -1,16 +1,17 @@
 Ordt will generate a UVM register abstraction layer model (uvm_reg) from a register definition input if the **-uvmregs** parameter is included in the ordt command. An output file containing design-specific block, and register class definitions will be created and will reference a systemverilog package of design-independent classes derived from uvm_reg base classes.  The design-independent package can be optionally generated using the **–uvmregspkg** parameter. 
   * [[UVM model output control parameters|Ordt-Control-Parameters#uvmregs-output-parameters]]  
+  * [[Alternate lightweight UVM model|UVM-Model-Output#lightweight-uvm-model]]  
 
 #### UVM model derived classes
 
 Ordt creates a number of uvm_reg derived classes.  The following design-independent uvm classes are generated and included in the ordt package:
 
-* [[uvm_reg_block_rdl|uvm_reg_block_rdl methods]] extends **uvm_reg_block**   
-* [[uvm_reg_rdl|uvm_reg_rdl methods]] extends **uvm_reg**   
-* [[uvm_vreg_rdl|uvm_vreg_rdl methods]] extends **uvm_vreg**   
-* [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]] extends **uvm_reg_field**   
-* [[uvm_reg_field_rdl_counter|uvm_reg_field_rdl_counter methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
-* [[uvm_reg_field_rdl_interrupt|uvm_reg_field_rdl_interrupt methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
+* **Blocks/register sets**: [[uvm_reg_block_rdl|uvm_reg_block_rdl methods]] extends **uvm_reg_block**   
+* **Registers**:            [[uvm_reg_rdl|uvm_reg_rdl methods]] extends **uvm_reg**   
+* **Virtual registers**:    [[uvm_vreg_rdl|uvm_vreg_rdl methods]] extends **uvm_vreg**   
+* **Fields**:               [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]] extends **uvm_reg_field**   
+* **Counter fields**:       [[uvm_reg_field_rdl_counter|uvm_reg_field_rdl_counter methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
+* **Interrupt fields**:     [[uvm_reg_field_rdl_interrupt|uvm_reg_field_rdl_interrupt methods]] extends [[uvm_reg_field_rdl|uvm_reg_field_rdl methods]]   
 
 In addition, design dependent classes are generated for registers and register sets:
 
@@ -59,3 +60,19 @@ In addition to the basic register functions modeled in the uvm ral, the uvm mode
 
 - **alias** registers (multiple external addresses accessing the same physical register with different sw access policies)
 - Interrupt fields affected by values of enable/mask fields via the **maskintrbits** property
+
+---
+### Lightweight UVM model
+
+If the uvmregs output parameter **uvm_model_mode** is set to _lite1_, an alternate UVM model (including package) will be generated that omits all rdl property extensions, interrupt/counter info, and callbacks.  Intent of this model is to reduce the model memory footprint where only a basic api is required (primarily register level read/write). The lightweight model uses vanilla UVM register abstraction layer classes where possible rather than the derived *_rdl classes used in the default heavy model.  In addition, only a single hidden uvm_reg_field is provided per register, though the uvm_reg_field get/set api is accessible through a uvm_field_lite class.
+
+The following design-independent uvm classes are generated and included in the lightweight ordt package:
+
+* **Blocks/register sets**: N/A (uses native **uvm_reg_block**)   
+* **Registers**:            uvm_reg_lite (no user-visible methods) extends **uvm_reg**   
+* **Fields**:               uvm_field_lite (non uvm_reg class containing only field bit location/size info)   
+
+In addition, design dependent classes are generated for registers and register sets:
+
+* Design specific register classes extend **uvm_reg_lite**
+* Design specific block (register set/regfile/addrmap) classes extend **uvm_reg_block**
