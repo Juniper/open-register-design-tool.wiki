@@ -12,6 +12,7 @@
   * [[Hardware side IO descriptions|SystemVerilog-IO-Descriptions#systemverilog-internal-logic-io]]
   * [[Coverage info in SystemVerilog output|SystemVerilog-Output#coverage-info-in-systemverilog-output]]
   * [[Using a gated clock for register logic|SystemVerilog-Output#using-a-gated-logic-clock]]
+  * [[SystemVerilog output control parameters|Ordt-Control-Parameters#systemverilog-output-parameters]]  
 
 ---
 ### SystemVerilog output structure
