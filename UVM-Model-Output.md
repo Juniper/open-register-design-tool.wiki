@@ -15,7 +15,7 @@ Ordt creates a number of uvm_reg derived classes.  The following design-independ
 
 In addition, design dependent classes are generated for registers and register sets:
 
-* Design specific register classes extend **uvm_reg_rdl**
+* Design specific register classes extend **uvm_reg_rdl** or **uvm_vreg_rdl**
 * Design specific block (register set/regfile/addrmap) classes extend **uvm_reg_block_rdl**
 
 #### Field methods in the UVM model
@@ -69,10 +69,11 @@ If the uvmregs output parameter **uvm_model_mode** is set to _lite1_, an alterna
 The following design-independent uvm classes are generated and included in the lightweight ordt package:
 
 * **Blocks/register sets**: N/A (uses native **uvm_reg_block**)   
-* **Registers**:            uvm_reg_lite (no user-visible methods) extends **uvm_reg**   
-* **Fields**:               uvm_field_lite (non uvm_reg class containing only field bit location/size info)   
+* **Registers**:            **uvm_reg_lite** (no user-visible methods) extends **uvm_reg**   
+* **Virtual registers**:    N/A (uses native **uvm_vreg**)   
+* **Fields**:               **uvm_field_lite** (non uvm_reg class containing only field bit location/size info)   
 
 In addition, design dependent classes are generated for registers and register sets:
 
-* Design specific register classes extend **uvm_reg_lite**
+* Design specific register classes extend **uvm_reg_lite** or **uvm_vreg**
 * Design specific block (register set/regfile/addrmap) classes extend **uvm_reg_block**
