@@ -3,5 +3,5 @@ Also, the ordt internal model assumes most attributes are at the field level, wh
   
 * [[Jspec input control parameters|Ordt-Control-Parameters#jspec-input-parameters]]  
 
-When processing jspec **category** values, the following translation to rdl properties is assumed when the **resolve_reg_category** parameter is set to true:
+When processing jspec **category** values, the following translation to rdl properties is assumed:
 [[images/ordt_js_cat_input_table.png]]
