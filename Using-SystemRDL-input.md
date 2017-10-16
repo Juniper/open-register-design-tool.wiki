@@ -2,6 +2,8 @@ The Ordt tool supports an implementation of the SystemRDL v1.0 Register Descript
 
 Some SystemRDL examples can be found [[here|SystemRDL-examples]] as well as in the [test area](https://github.com/Juniper/open-register-design-tool/tree/master/test/basic_tests).
 
+* [[Rdl input control parameters|Ordt-Control-Parameters#rdl-input-parameters]]  
+
 ## Ordt differences from the SystemRDL 1.0 standard
 * [[SystemRDL features not implemented|Using-SystemRDL-input#systemrdl-features-not-implemented]]
 * [[Ordt syntax differences vs SystemRDL|Using-SystemRDL-input#ordt-syntax-differences-vs-systemrdl]]
