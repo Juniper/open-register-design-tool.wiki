@@ -50,12 +50,23 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	use_async_resets = true             // registers will use asynchronous reset
       	nack_partial_writes = true          // issue nack for writes of size less than target
       	write_enable_size = 0               // size of data affected by each write enable in bits
+      	max_internal_reg_reps = 4096        // maximum allowed replications allowed on an internal register 
+      	wrapper_info {
+      	   add_sync_stages "*swmod_o" 1     // add 1 sync delay stage to these IOs (use default clock)
+      	   //add_sync_stages "*_o" 2 newClk // add 2 stage syncronizer to these IOs using new clock
+      	   //add_sync_stages "*_o" 2 newClk mySyncModule  // add 2 stage syncronizer to these outputs w/ new clock and module override
+      	   set_passthru "some_io"           // set this wrapper IO to direct passthrough (default)
+      	   set_invert "some_other_io"       // set this wrapper IO to invert 
+      	}
       }
       
       // jspec output parameters
       output jspec {
       	root_regset_is_instanced = true     // instance the root or make it a typedef?
       	add_js_include = "/dir/foo.bar"     // add an include for this file in jspec output 
+      	root_typedef_name="new_typedef"     // override name of root typedef
+      	root_instance_name="new_instance"   // override name of root instance
+      	root_instance_repeat=3              // override repeat count in root instance
       }
       
       // rdl output parameters  
@@ -147,8 +158,6 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **use_gated_logic_clock** (type=boolean, default=false): if true, a separate clock input (gclk) will be added to generated modules providing gated clock control of register logic.  Generated decode modules will still use the ungated clock input (uclk) and will also provide a clock enable output that is activated upon module access and can be used to control an external clock gate for gclk.  Note that control of gated clock logic in any address regions specified as external must be handled by the designer so that responses are generated correctly.   
 
 **gated_logic_access_delay** (type=int, default=5): if **use_gated_logic_clock** is specified, incoming read/write transactions will be delayed internally by the specified number of clock cycles.  Intent of this delay is to allow clocks from external clock gate controlled by the decoder to stabilize before driving register logic.    
-   
-**always_generate_iwrap** (type= boolean, default= false):  By default a wrapper module creating systemverilog interface or struct encapsulations will only be created if the use_interface or use_struct properties are specified in rdl.  Setting this property true will always create the interface wrapper module refgardless of rdl properties. 
 
 **suppress_no_reset_warnings** (type=boolean, default=false):  inhibit warning messages for fields that have no reset value assigned.
 
@@ -162,8 +171,6 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **pulse_intr_on_clear** (type=boolean, default=false): if true, generated interrupt output signals will pulse low for a single cycle if any child interrupt in its intr tree is cleared.
 
-**reuse_iwrap_structures** (type=boolean, default=false): if true, only unique interface/struct definitions will be generated and these will be reused as appropriate in the generated iwrap module. Unique structures will be named using their component name (if it exists and results in a unique structure in the output) - otherwise, the structure will be named using its instance path.   By default, new structure definitions are generated for each rdl instance having **use_new_interface** or **use_new_struct** specified, even if some are equivalent. 
-
 **optimize_parallel_externals** (type=boolean, default=false, added 170504.01): if true, logic will be added to eliminate nack/size/r/w IO of external register regions specified as PARALLEL type.  The optimization will only occur for regions containing a set of same-sized registers with no address gaps between registers.  In these cases, nack of out of range address accesses, read of WO, and write of RO will be handled internally.
 
 **use_async_resets** (type=boolean, default=false, added 170504.01): if true, generated registers will use asynchronous resets.
@@ -172,10 +179,28 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **write_enable_size** (type=int, default=0, added 170727.01): if non-zero, write enable inputs will be added to the decoder such that every **write_enable_size** bit slice of the write data is restricted to only allow write modifications when its corresponding enable is set.  Enable inputs are only generated if either the primary or secondary decoder interface type is parallel. 
 
+**max_internal_reg_reps** (type=int, default=4096, added 170913.01): Sets the maximum allowed replications for an internal register.  Depending on target technology for the generated rtl, large internal register replication counts can result in in efficient use of die area and decoder timing issues (typically large register arrays are handled using sram in an external space).   
+   
+**always_generate_iwrap** (type= boolean, default= false):  By default, a wrapper module creating systemverilog interface or struct encapsulations will only be created if the use_interface or use_struct properties are specified in rdl.  Setting this property true will always create the wrapper module regardless of specified rdl properties. 
+
+**reuse_iwrap_structures** (type=boolean, default=false): if true, only unique interface/struct definitions will be generated and these will be reused as appropriate in the generated iwrap module. Unique structures will be named using their component name (if it exists and results in a unique structure in the output) - otherwise, the structure will be named using its instance path.   By default, new structure definitions are generated for each rdl instance having **use_new_interface** or **use_new_struct** specified, even if some are equivalent. 
+
+**wrapper_info** (added 171011.01): If a wrapper info section is added in the control parameters, a wrapper module will be created that provides simple IO transforms as specified.  Currently supported commands are:
+
+      add_sync_stages <io_name_pattern> <num_stages> <optional_clock> <optional_module>  // add <num_stages> sync stages to specified wrapper IO
+      set_passthru <io_name_pattern>      // set specified wrapper IO to direct passthrough (default)
+      set_invert <io_name_pattern>        // set specified wrapper IO to invert 
+
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
 
 **add_js_include** (type=string, default=null): if specified, a #include of the given file will be added to jspec output. Multiple add_js_includes are allowed.
+
+**root_typedef_name** (type=string, default=null, added 171024.01): if specified, this string will specify the name of the root typedef in the output.
+
+**root_instance_name** (type=string, default=null, added 171024.01): if specified, this string will specify the name of the root instance in the output.
+
+**root_instance_repeat** (type=string, default=1, added 171024.01): if specified, this value will specify the replication number of the root instance in the output.
 
 ## Rdl output parameters
 **root_component_is_instanced** (type=boolean, default=true): if false, the root rdl component will be output as a component definition rather than an instance. 
@@ -216,6 +241,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 ## Model annotation commands
 At times, it is helpful to be able to set design properties outside of the rdl or jsec source definition.  The annotation commands (**set_regset_propety**, **set_reg_property**, **set_fieldset_property**, set_field_property**) provide a means to modify properties on components or instances of the specified type with the specified name.  Examples... 
 
-      	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all register set components named assist_engine_1
-      	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all register instances having path foo.bar.*
+      	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set a default property on all register set components having specified name
+      	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set property on all register instances having specified path
+      	set_fieldset_property use_new_interface = "true" instances "foo.blabla.*"     // set property on all fieldset instances having specified path
+
  
