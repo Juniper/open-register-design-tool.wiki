@@ -135,6 +135,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **default_rw_hw_access** (type=boolean, default=false, added 170714.01): if true, default field hw access will be rw rather than r
 
 ## Systemverilog output parameters
+\* these parameters also apply to verilog output
+
 **root_decoder_interface** (value=[parallel|leaf|serial8|ring8/16/32], default=leaf):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be leaf type, The parallel type provides a generic parallel data read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8 bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring8/16/32 modes generate a 8/16/32 bit data interface that supports multiple client decoders attached as a ring.  The ring8/16/32 modes are compatible with their corresponding external(SERIAL8/16/32_Dn) interface types that can be specified on a parent decoder.   
 
 **secondary_decoder_interface** (value=[none|parallel|serial8|ring8/16/32|engine1], default=none):  specifies the secondary processor interface of the generated root decoder module.
