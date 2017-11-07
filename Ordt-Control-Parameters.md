@@ -67,6 +67,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	root_typedef_name="new_typedef"     // override name of root typedef
       	root_instance_name="new_instance"   // override name of root instance
       	root_instance_repeat=3              // override repeat count in root instance
+      	add_user_param_defines = true       // add user-defined parameter defines to the output
       }
       
       // rdl output parameters  
@@ -203,6 +204,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **root_instance_name** (type=string, default=null, added 171024.01): if specified, this string will specify the name of the root instance in the output.
 
 **root_instance_repeat** (type=string, default=1, added 171024.01): if specified, this value will specify the replication number of the root instance in the output.
+
+**add_user_param_defines** (type=boolean, default=false, added 171103.01): if specified, defines for any user-defined properties having name starting with **js_** will be added to the jspec output (as **typedef param** *name*...).
 
 ## Rdl output parameters
 **root_component_is_instanced** (type=boolean, default=true): if false, the root rdl component will be output as a component definition rather than an instance. 
