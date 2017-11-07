@@ -3,5 +3,11 @@ Also, the ordt internal model assumes most attributes are at the field level, wh
   
 * [[Jspec input control parameters|Ordt-Control-Parameters#jspec-input-parameters]]  
 
-When processing jspec **category** values, the following translation to rdl properties is assumed:
+### JSpec categories
+
+Jspec **category** settings will be retained and passed through to some ordt outputs (xml, uvmregs, rdl, jspec).  However, ordt does not use category values (in jspec or rdl input) directly when generating register rtl as the category info is insufficient/ambiguous in many cases.  Ordt will perform a rudimentary translation of jspec **category** values to rdl properties as follows:
 [[images/ordt_js_cat_input_table.png]]
+
+### JSpec user-defined parameters
+
+Jspec user-defined parameters (form: **typedef param** *name* **=** *type*) will be imported as rdl user-defined properties having prefix **js_** appended to *name*.  Supported types are **string**, **integer**, and **boolean**. 
