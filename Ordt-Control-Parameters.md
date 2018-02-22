@@ -58,6 +58,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	   set_passthru "some_io"           // set this wrapper IO to direct passthrough (default)
       	   set_invert "some_other_io"       // set this wrapper IO to invert 
       	}
+      	separate_iwrap_encap_files = true // generate a separate file for each wrap encap (interface/struct) type
+      	generate_dv_bind_modules = true   // if true generate diagnostic dv bind modules 
+      	use_global_dv_bind_controls = true   // if true diagnostic dv bind module settings will be controlled by global packages 
       }
       
       // jspec output parameters
@@ -68,6 +71,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	root_instance_name="new_instance"   // override name of root instance
       	root_instance_repeat=3              // override repeat count in root instance
       	add_user_param_defines = true       // add user-defined parameter defines to the output
+      	keep_fset_hierarchy = true          // include fieldset hierarchy in output
       }
       
       // rdl output parameters  
@@ -138,9 +142,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 ## Systemverilog output parameters
 \* these parameters also apply to verilog output
 
-**root_decoder_interface** (value=[parallel|leaf|serial8|ring8/16/32], default=leaf):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be leaf type, The parallel type provides a generic parallel data read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8 bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring8/16/32 modes generate a 8/16/32 bit data interface that supports multiple client decoders attached as a ring.  The ring8/16/32 modes are compatible with their corresponding external(SERIAL8/16/32_Dn) interface types that can be specified on a parent decoder.   
+**root_decoder_interface** (value=[parallel|parallel_pulsed|leaf|serial8|ring8/16/32], default=leaf):  specifies the processor interface of the generated root decoder module.  By default, the generated interface will be leaf type, The parallel type provides a generic parallel data read/write interface that is compatible with the external(DEFAULT) interface that can be specified on regions within a parent decoder.  The serial8 mode generates a narrow 8 bit data interface that is compatible with the external(SERIAL8_Dn) interface that can be specified on a parent decoder. The ring8/16/32 modes generate a 8/16/32 bit data interface that supports multiple client decoders attached as a ring.  The ring8/16/32 modes are compatible with their corresponding external(SERIAL8/16/32_Dn) interface types that can be specified on a parent decoder.  The parallel_pulsed option (added in 180201.01) provides the same interfaces as parallel, except that read/write activation signals are a single high pulse rather than an active high level that deasserts upon ack/nack return.  
 
-**secondary_decoder_interface** (value=[none|parallel|serial8|ring8/16/32|engine1], default=none):  specifies the secondary processor interface of the generated root decoder module.
+**secondary_decoder_interface** (value=[none|parallel|parallel_pulsed|serial8|ring8/16/32|engine1], default=none):  specifies the secondary processor interface of the generated root decoder module.  The parallel_pulsed option (added in 180201.01) provides the same interfaces as parallel, except that read/write activation signals are a single high pulse rather than an active high level that deasserts upon ack/nack return.
 
 **secondary_base_address** (type=address, default=null):  specifies the base address as viewed by the secondary decoder interface.
 
@@ -194,6 +198,12 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       set_passthru <io_name_pattern>      // set specified wrapper IO to direct passthrough (default)
       set_invert <io_name_pattern>        // set specified wrapper IO to invert 
 
+**separate_iwrap_encap_files** (type=boolean, default=false, added 180201.01): if true, a separate file will be generated  for each encapsulation definition (interface or struct) that is used in the wrapper module.  By default, these defines are included in the wrapper output file.
+
+**generate_dv_bind_modules** (type=boolean, default=false, added 180201.01): if true, design-specific systemverilog modules will be generated that are can be bound to the auto-generated decoder and/or logic modules for design verification.  Currently, an interrupt diagnostic module (causes assertions to fire when interrupt leaf fields activate) and a coverage module (adds coverpoints for interrupt input signals and counter incr/decr input signals if **include_default_coverage** is set, and toggle coverage of any field having the rtl_coverage property set) are generated.
+
+**use_global_dv_bind_controls** (type=boolean, default=false, added 180201.01): if specified, the generated dv bind module behavior will be controlled by variables in a global package, *ordt_dv_bind_controls*. 
+
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
 
@@ -206,6 +216,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **root_instance_repeat** (type=string, default=1, added 171024.01): if specified, this value will specify the replication number of the root instance in the output.
 
 **add_user_param_defines** (type=boolean, default=false, added 171103.01): if specified, defines for any user-defined properties having name starting with **js_** will be added to the jspec output (as **typedef param** *name*...).
+
+**keep_fset_hierarchy** (type=boolean, default=false, added 180201.01): if specified, fieldset hierarchy will be included in jspec output.  By default, fieldset/fieldstruct hierarchy is collapsed into field output with field names prefixed by their fieldset/fieldstruct instance hierarchy.
 
 ## Rdl output parameters
 **root_component_is_instanced** (type=boolean, default=true): if false, the root rdl component will be output as a component definition rather than an instance. 
