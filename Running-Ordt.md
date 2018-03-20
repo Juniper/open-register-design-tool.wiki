@@ -55,6 +55,7 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 ## Input file pre-processors
 Ordt does not natively support pre-processing of rdl or js input files.  In more complex design flows, it is very useful to include input files hierarchically, define macros, and selectively control input processing using variables.  A variety of 3rd party text preprocessing packages are available to support some/all of these functions - a few are listed below for reference, but these have not been verified to interoperate with ordt:
 
+- System-RDL-preprocess (SystemRDL 1.0 preprocessor support) - https://github.com/gxwcxl2010/System-RDL-preprocess *
 - vpp -  https://www.beyond-circuits.com/wordpress/vpp-pl-man-page *
 - gcc - https://logological.org/gpp 
 - xpp - http://www.cross-browser.com/x/docs/xpp_reference.php 
