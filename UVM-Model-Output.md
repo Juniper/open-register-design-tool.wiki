@@ -4,7 +4,7 @@ Ordt will generate a UVM register abstraction layer model (uvm_reg) from a regis
 
 #### UVM model derived classes
 
-Ordt creates a number of uvm_reg derived classes.  The following design-independent uvm classes are generated and included in the ordt package:
+Ordt creates a number of uvm_reg derived classes.  By default (**uvm_model_mode**=heavy), the following design-independent uvm classes are generated and included in the ordt package:
 
 * **Blocks/register sets**: [[uvm_reg_block_rdl|uvm_reg_block_rdl methods]] extends **uvm_reg_block**   
 * **Registers**:            [[uvm_reg_rdl|uvm_reg_rdl methods]] extends **uvm_reg**   
@@ -45,6 +45,19 @@ The **volatile** bit will be set at **uvm_reg_field** level under the following 
 The **uvmreg_is_mem** property can be used to designate a replicated register as a **uvm_mem** to save memory space required to model large memories.  If so designated, the register will be modeled as a **uvm_mem** with replicated virtual registers (**uvm_vreg_rdl**) rather than multiple **uvm_reg**s.  Note that use of virtual registers is a modeling construct, but has no direct correlation to physical implementation of on-chip memory.   
    
 To assist verification of virtual registers, an associative array of data values is added to **uvm_vreg_rdl**.  This staged data array allows a very lightweight version of the mirroring supported in **uvm_reg**.  Methods also handle bit shifting involved in setting or retrieving field values from a virtual register. 
+
+Modeling of register arrays in the model will vary depending on various parameter settings as follows (**R**=number of registers in array, **F**=number of fields in register):  
+
+|uvm_model_mode|uvm_mem?|uvm_mem_strategy|      reg read form    | reg api | reg array size |
+|:------------:|:------:|:--------------:|:---------------------:|:-------:|:----------:|
+| lite1  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg | **R**\*uvm_reg + <br> **1**\*uvm_field |
+| lite1  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + <br> **1**\*uvm_mem |
+| lite1  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + <br> **1**\*uvm_mem |
+| heavy  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg_rdl | **R**\*uvm_reg_rdl + <br> **F**\*uvm_field_rdl |
+| heavy  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem |
+| heavy  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem |
+| heavy  |   yes | mimic_reg_api | path.regname[_idx_].read(..) | uvm_reg_mimic | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem + <br> **R**\*uvm_reg_mimic |
+
 
 #### UVM address coverpoints
  
