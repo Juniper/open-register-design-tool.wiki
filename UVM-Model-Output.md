@@ -50,13 +50,13 @@ Modeling of register arrays in the model will vary depending on various paramete
 
 |uvm_model_mode|uvm_mem?|uvm_mem_strategy|      reg read form    | reg api | reg array size |
 |:------------:|:------:|:--------------:|:---------------------:|:-------:|:----------:|
-| lite1  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg | **R**\*uvm_reg + <br> **1**\*uvm_field |
-| lite1  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + <br> **1**\*uvm_mem |
-| lite1  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + <br> **1**\*uvm_mem |
-| heavy  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg_rdl | **R**\*uvm_reg_rdl + <br> **F**\*uvm_field_rdl |
-| heavy  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem |
-| heavy  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem |
-| heavy  |   yes | mimic_reg_api | path.regname[_idx_].read(..) | uvm_reg_mimic | **1**\*uvm_vreg_rdl + <br> **1**\*uvm_mem + <br> **R**\*uvm_reg_mimic |
+| lite1  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg | **R**\*uvm_reg + **R**\*uvm_field |
+| lite1  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
+| lite1  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
+| heavy  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg_rdl | **R**\*uvm_reg_rdl + **R**\***F**\*uvm_field_rdl |
+| heavy  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + **1**\*uvm_mem |
+| heavy  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + **1**\*uvm_mem |
+| heavy  |   yes | mimic_reg_api | path.regname[_idx_].read(..) | uvm_reg_mimic | **R**\*uvm_reg_mimic + **1**\*uvm_vreg_rdl + **1**\*uvm_mem |
 
 
 #### UVM address coverpoints
