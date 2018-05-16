@@ -61,6 +61,7 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	separate_iwrap_encap_files = true // generate a separate file for each wrap encap (interface/struct) type
       	generate_dv_bind_modules = true   // if true generate diagnostic dv bind modules 
       	use_global_dv_bind_controls = true   // if true diagnostic dv bind module settings will be controlled by global packages 
+      	include_addr_monitor = true       // generate io to monitor decoder transactions to a specified address range 
       }
       
       // jspec output parameters
@@ -99,6 +100,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	skip_no_reset_db_update = false        // bypass uvm_resource_db update for fields with no reset
       	uvm_model_mode = translate1            // set uvm model type (heavy | lite1 | translate1)
       	regs_use_factory = true                // registers will be created by and registered with the factory
+      	use_numeric_uvm_class_names = false    // block and reg class names will use unique int rather than catenated path
+      	uvm_mem_strategy = mimic_reg_api       // set uvm_mem modeling strategy (basic | block_wrapped | mimic_reg_api)
       }
       
       // xml output parameters
@@ -202,7 +205,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **generate_dv_bind_modules** (type=boolean, default=false, added 180201.01): if true, design-specific systemverilog modules will be generated that are can be bound to the auto-generated decoder and/or logic modules for design verification.  Currently, an interrupt diagnostic module (causes assertions to fire when interrupt leaf fields activate) and a coverage module (adds coverpoints for interrupt input signals and counter incr/decr input signals if **include_default_coverage** is set, and toggle coverage of any field having the rtl_coverage property set) are generated.
 
-**use_global_dv_bind_controls** (type=boolean, default=false, added 180201.01): if specified, the generated dv bind module behavior will be controlled by variables in a global package, *ordt_dv_bind_controls*. 
+**use_global_dv_bind_controls** (type=boolean, default=false, added 180201.01): if specified, the generated dv bind module behavior will be controlled by variables in a global package, *ordt_dv_bind_controls*.
+
+**include_addr_monitor** (type=boolean, default=false, added 180502.01): if specified, address high and low inputs will be added to the generated decoder rtl allowing all transactions in a range of addresses to be detected.  Four output signals providing single pulse indication of ack, nack, read, and write are provided.
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
@@ -242,6 +247,10 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **uvm_model_mode** (type=[heavy|lite1], default=heavy, added 170710.01):  Sets the type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple api is sufficient.
 
 **regs_use_factory** (type=boolean, default=false, added 170727.01):  if true, uvm registers will be created by and registered with the factory
+
+**use_numeric_uvm_class_names** (type=boolean, default=false, added 180502.01):  if true, model block and register class names will be created from a unique integer value, rather than the catenated instance path.
+
+**uvm_mem_strategy** (value=[basic|block_wrapped|mimic_reg_api], default=block_wrapped, added 180502.01): sets the structure that will be used when modeling replicated register arrays identified as uvm_mem.  if _basic_, a uvm_mem and uvm_vreg instance will be added to the parent (regfile) uvm_block.  If _block_wrapped_, a uvm_block instance having the register instance name will be added to the parent (regfile) uvm_block and the uvm_mem and uvm_vreg instances will be wrapped in the new uvm_block.  If _mimic_reg_api_, uvm_mem and uvm_vreg instances will be created same as the _basic_ option, but in addition, and array of relatively lightweight uvm_reg_mimic instances will be created that allow indirect access to the uvm_vreg using an api similar to an array of uvm_reg.  Intent of _mimic_reg_api_ is to minimize test sequence changes when moving a register array model between uvm_reg and uvm_mem while getting at least some model footprint benefits when using the latter.
 
 ## Register list output parameters
 **display_external_regs** (type=boolean, default=true):  If true, external registers are included in output.
