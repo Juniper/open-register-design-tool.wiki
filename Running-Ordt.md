@@ -8,35 +8,43 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 
 **Usage:**
 
-     Open Register Design Tool (version 170513.01) usage: ordt [options] <input_rdl_or_jspec_file>
-     Options:
-        -parms <input_parms_filename>
-            <input_parms_filename> will be used to set ordt control parameters. The -parms
-            option may be specified multiple times to include multiple parameter files.
-        -cppmod <dirname>
-            <dirname> will be created containing C++ model output files
-        -cppdrvmod <dirname>
-            <dirname> will be created containing C++ driver model output files
-        -jspec <filename>
-            <filename> will be created containing jspec output
-        -overlay <tag> <input_filename>
-            <input_filename> will be processed as an overlay input with specified tag
-        -reglist <filename>
-            <filename> will be created containing a text listing of accessible registers
-        -rdl <filename>
-            <filename> will be created containing rdl output
-        -systemverilog <output_name>
-            if <output name> ends with '/', <output_name> will be a directory where multiple 
-            systemverilog output files will be written.  Otherwise <output_name> will be a
-            file containing systemverilog output for all generated modules.
-        -svchildinfo <filename>
-            <filename> will be created containing child decoder address information
-        -uvmregs <filename>
-            <filename> will be created containing UVM register classes
-        -uvmregspkg <filename>
-            <filename> will be created containing package of ordt extended UVM classes
-        -xml <filename>
-            <filename> will be created containing xml output
+	Open Register Design Tool (version 181009.01) usage: ordt [options] <input_rdl_or_jspec_file>
+	Options:
+	   -parms <input_parms_filename>
+	       <input_parms_filename> will be used to set ordt control parameters. The -parms
+	       option may be specified multiple times to include multiple parameter files.
+	   -cppmod <dirname>
+	       <dirname> will be created containing C++ model output files
+	   -cppdrvmod <dirname>
+	       <dirname> will be created containing C++ driver model output files
+	   -jspec <filename>
+	       <filename> will be created containing jspec output
+	   -overlay <tag> <input_filename>
+	       <input_filename> will be processed as an overlay input with specified tag
+	   -pydrvmod <filename>
+	       <filename> will be created containing python driver model
+	   -reglist <filename>
+	       <filename> will be created containing a text listing of accessible registers
+	   -rdl <filename>
+	       <filename> will be created containing rdl output
+	   -systemverilog <output_name>
+	       if <output name> ends with '/', <output_name> will be a directory where multiple 
+	       systemverilog output files will be written.  Otherwise <output_name> will be a
+	       file containing systemverilog output for all generated modules.
+	   -svchildinfo <filename>
+	       <filename> will be created containing child decoder address information
+	   -uvmregs <filename>
+	       <filename> will be created containing UVM register classes
+	   -uvmregspkg <filename>
+	       <filename> will be created containing package of ordt extended UVM classes
+	   -vbench <filename>
+	       <filename> will be created containing a basic verilog testbench
+	   -verilog <output_name>
+	       if <output name> ends with '/', <output_name> will be a directory where multiple 
+	       verilog output files will be written.  Otherwise <output_name> will be a
+	       file containing verilog output for all generated modules.
+	   -xml <filename>
+	       <filename> will be created containing xml output
 
 ## Examples
 **Create register rtl and uvm model from rdl input:**
