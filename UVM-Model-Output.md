@@ -1,5 +1,6 @@
 Ordt will generate a UVM register abstraction layer model (uvm_reg) from a register definition input if the **-uvmregs** parameter is included in the ordt command. An output file containing design-specific block, and register class definitions will be created and will reference a systemverilog package of design-independent classes derived from uvm_reg base classes.  The design-independent package can be optionally generated using the **–uvmregspkg** parameter. 
   * [[UVM model output control parameters|Ordt-Control-Parameters#uvmregs-output-parameters]]  
+  * [[Alternate native UVM model|UVM-Model-Output#native-uvm-model]]  
   * [[Alternate lightweight UVM model|UVM-Model-Output#lightweight-uvm-model]]  
 
 #### UVM model derived classes
@@ -53,6 +54,9 @@ Modeling of register arrays in the model will vary depending on various paramete
 | lite1  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg | **R**\*uvm_reg + **R**\*uvm_field |
 | lite1  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
 | lite1  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
+| native |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg | **R**\*uvm_reg + **R**\***F**\*uvm_field |
+| native |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
+| native |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg | **1**\*uvm_vreg + **1**\*uvm_mem |
 | heavy  |   no  |      n/a      | path.regname[_idx_].read(..) | uvm_reg_rdl | **R**\*uvm_reg_rdl + **R**\***F**\*uvm_field_rdl |
 | heavy  |   yes |   basic       | path.regname.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + **1**\*uvm_mem |
 | heavy  |   yes | block_wrapped | path.regname.vregs.read(_idx_,..) | uvm_vreg_rdl | **1**\*uvm_vreg_rdl + **1**\*uvm_mem |
@@ -74,10 +78,29 @@ In addition to the basic register functions modeled in the uvm ral, the uvm mode
 - **alias** registers (multiple external addresses accessing the same physical register with different sw access policies)
 - Interrupt fields affected by values of enable/mask fields via the **maskintrbits** property
 
+
+---
+### Native UVM model
+
+If the uvmregs output parameter **uvm_model_mode** is set to _native_, a UVM model (including package) will be generated that omits all rdl property extensions, interrupt/counter info, and callbacks.  Intent of this model is to reduce the model memory footprint where only a basic api is required. The native model uses vanilla UVM register abstraction layer classes  rather than the derived *_rdl classes used in the default heavy model. 
+
+The following design-independent uvm classes are generated and included in the lightweight ordt package:
+
+* **Blocks/register sets**: uses native **uvm_reg_block**   
+* **Registers**:            uses native **uvm_reg**   
+* **Virtual registers**:    uses native **uvm_vreg**   
+* **Fields**:               uses native **uvm_reg_field**   
+
+In addition, design dependent classes are generated for registers and register sets:
+
+* Design specific register classes extend **uvm_reg** or **uvm_vreg**
+* Design specific block (register set/regfile/addrmap) classes extend **uvm_reg_block**
+
+
 ---
 ### Lightweight UVM model
 
-If the uvmregs output parameter **uvm_model_mode** is set to _lite1_, an alternate UVM model (including package) will be generated that omits all rdl property extensions, interrupt/counter info, and callbacks.  Intent of this model is to reduce the model memory footprint where only a basic api is required (primarily register level read/write). The lightweight model uses vanilla UVM register abstraction layer classes where possible rather than the derived *_rdl classes used in the default heavy model.  In addition, only a single hidden uvm_reg_field is provided per register, though the uvm_reg_field get/set api is accessible through a uvm_field_lite class.
+If the uvmregs output parameter **uvm_model_mode** is set to _lite1_, an alternate UVM model (including package) will be generated that omits all rdl extensions similar to the native model, but further reduces the per-register data stored.  Intent of this model is to reduce the model memory footprint where only a basic api is required (primarily register level read/write, though field get/set are possible with restrictions).  A single hidden uvm_reg_field is provided per register, and the uvm_reg_field get/set api is accessible through a uvm_field_lite class.
 
 The following design-independent uvm classes are generated and included in the lightweight ordt package:
 
