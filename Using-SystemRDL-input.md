@@ -61,7 +61,7 @@ For example, the following code sets **nonsticky** **intr** properties on regist
      poll.*->nonsticky = true;    
 
 ---
-#### The root **addrmap** in a SystemRDL file must be explicitly instanced
+#### The root **addrmap** in a SystemRDL file must be explicitly instanced (unless the *process_component* [[rdl input parameter|Ordt-Control-Parameters#rdl-input-parameters]] is specified)
 
 For example,
 
