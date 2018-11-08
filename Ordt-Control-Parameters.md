@@ -98,10 +98,12 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	max_reg_coverage_bins = 64             // limit address coverage bins for replicated regs
       	reuse_uvm_classes = true               // allow reuse of register and block classes in model
       	skip_no_reset_db_update = false        // bypass uvm_resource_db update for fields with no reset
-      	uvm_model_mode = translate1            // set uvm model type (heavy | lite1 | translate1)
+      	uvm_model_mode = translate1            // set uvm model type (heavy | lite1 | native)
       	regs_use_factory = true                // registers will be created by and registered with the factory
       	use_numeric_uvm_class_names = false    // block and reg class names will use unique int rather than catenated path
       	uvm_mem_strategy = mimic_reg_api       // set uvm_mem modeling strategy (basic | block_wrapped | mimic_reg_api)
+      	base_address_override = 0x82000000     // model base address override
+      	use_module_path_defines = true         // use defines for setting root module paths
       }
       
       // xml output parameters
@@ -244,13 +246,17 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 **skip_no_reset_db_update** (type=boolean, default=true, added=170613.01):  if true, the uvm_resource_db update of NO_REG_HW_RESET_TEST for fields with no defined reset will be bypassed.  This improves uvm model build performance.
 
-**uvm_model_mode** (type=[heavy|lite1], default=heavy, added 170710.01):  Sets the type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple api is sufficient.
+**uvm_model_mode** (type=[heavy|lite1|native], default=heavy, added 170710.01):  Sets the type of uvm register model to be generated.  If set to lite1, a lightweight model will be generated with no rdl property extensions and callbacks.  The lite1 model only supports a subset of the heavy model api (primarily register read/write) and reduces runtime footprint for large designs where a simple (register read/write) api is sufficient.  The native model uses only native uvm_reg classes, thus omitting the rdl extended classes of the heavy model, and also uses a uvm_reg_field instance for each register field unlike the lite1 model which has a single field data instance per register.
 
 **regs_use_factory** (type=boolean, default=false, added 170727.01):  if true, uvm registers will be created by and registered with the factory
 
 **use_numeric_uvm_class_names** (type=boolean, default=false, added 180502.01):  if true, model block and register class names will be created from a unique integer value, rather than the catenated instance path.
 
 **uvm_mem_strategy** (value=[basic|block_wrapped|mimic_reg_api], default=block_wrapped, added 180502.01): sets the structure that will be used when modeling replicated register arrays identified as uvm_mem.  if _basic_, a uvm_mem and uvm_vreg instance will be added to the parent (regfile) uvm_block.  If _block_wrapped_, a uvm_block instance having the register instance name will be added to the parent (regfile) uvm_block and the uvm_mem and uvm_vreg instances will be wrapped in the new uvm_block.  If _mimic_reg_api_, uvm_mem and uvm_vreg instances will be created same as the _basic_ option, but in addition an array of relatively lightweight uvm_reg_mimic instances will be created that provide indirect access to the uvm_vreg using an api similar to an array of uvm_reg.  Intent of _mimic_reg_api_ is to minimize test sequence changes when moving a register array between uvm_reg and uvm_mem while getting at least some model footprint benefits when using the latter.
+
+**base_address_override** (type=address, added 180606.01):  If specified sets the base address in the generated uvmregs model.  By default, the model base address is defined by the global **base_address** setting.
+
+**use_module_path_defines** (type=boolean, default=true, added 181106.01):  If true, defines will be created for setting root module hdl paths.  If a generated uvmregs model is to be instanced multiple times in a bench, this parameter should be set to false and the _set_rdl_address_map_hdl_path()_ method should be used to uniquely set the root hdl path in each block representing an addrmap (each having it's own rtl module).  
 
 ## Register list output parameters
 **display_external_regs** (type=boolean, default=true):  If true, external registers are included in output.
