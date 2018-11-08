@@ -13,6 +13,12 @@ The parallel interface type provides N bit parallel data buses for read/write da
 
 _* IO direction is shown for the primary processor interface on a generated decoder.  An complementary interface form with inverted IO direction will be generated for_ **register**/**regfile** _regions instanced using_ **external(PARALLEL)**_.  In this mode, the interface would typically drive a child_ **addrmap** _module using a parallel processor interface._
 
+_Also note that IO names in the table above reflect the case where a child decoder is being driven by a parent decoder interface (thus the reg path is included in the names).  In the root decoder, simplified names will be used, eg. h2d_pio_dec_read, h2d_pio_dec_write, h2d_pio_dec_address, h2d_pio_dec_write_data, d2h_dec_pio_read_data, d2h_dec_pio_ack, d2h_dec_pio_nack, etc._
+
+
+#### Parallel pulsed processor interface
+The parallel_pulsed interface type is identical to the parallel type, except that input signals for initiating a read or write (*h2d_\<regname\>_re*, *h2d_\<regname\>_we*) expect a single cycle pulse high rather than remaining high until an ack/nack response.  Specify using **root_decoder_interface = parallel_pulsed**.
+
 
 #### Leaf processor interface
 The leaf interface type provides N bit parallel data buses for read/write transfer.  Specify using **root_decoder_interface = leaf**.  
