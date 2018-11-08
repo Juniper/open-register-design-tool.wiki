@@ -58,10 +58,11 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	   set_passthru "some_io"           // set this wrapper IO to direct passthrough (default)
       	   set_invert "some_other_io"       // set this wrapper IO to invert 
       	}
-      	separate_iwrap_encap_files = true // generate a separate file for each wrap encap (interface/struct) type
-      	generate_dv_bind_modules = true   // if true generate diagnostic dv bind modules 
-      	use_global_dv_bind_controls = true   // if true diagnostic dv bind module settings will be controlled by global packages 
-      	include_addr_monitor = true       // generate io to monitor decoder transactions to a specified address range 
+      	separate_iwrap_encap_files = true   // generate a separate file for each wrap encap (interface/struct) type
+      	generate_dv_bind_modules = true     // if true generate diagnostic dv bind modules 
+      	use_global_dv_bind_controls = true  // if true diagnostic dv bind module settings will be controlled by global packages 
+      	include_addr_monitor = true         // generate io to monitor decoder transactions to a specified address range 
+      	generate_iwrap_xform_modules = false // generate common wrapper transform modules
       }
       
       // jspec output parameters
@@ -210,6 +211,8 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 **use_global_dv_bind_controls** (type=boolean, default=false, added 180201.01): if specified, the generated dv bind module behavior will be controlled by variables in a global package, *ordt_dv_bind_controls*.
 
 **include_addr_monitor** (type=boolean, default=false, added 180502.01): if specified, address high and low inputs will be added to the generated decoder rtl allowing all transactions in a range of addresses to be detected.  Four output signals providing single pulse indication of ack, nack, read, and write are provided.
+
+**generate_iwrap_xform_modules** (type=boolean, default=true, added 180712.01): if false, inhibits generation of common module defines used in wrapper module transforms (these are generated/instanced when using certain **wrapper_info** commands).
 
 ## Jspec output parameters
 **root_regset_is_instanced** (type=boolean, default=true): if false, the root jspec register_set will be output as a typedef rather than an instance. 
