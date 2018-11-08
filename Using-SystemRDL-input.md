@@ -97,26 +97,47 @@ The **external_decode** keyword is added to identify external address regions th
 ---
 #### external type modifier support added
 
-External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE \<options\>)** where currently allowed values of type are:
+External interface type support is added to allow a variety of rtl connectivity options for external register regions,   The type is specified using syntax **external(TYPE \<options\>)**. For example,
+
+     myRegset int_regs @0x0;                                 // this register set is internal
+     external myRegset default_ext_regs @0x1000;             // this register set will be accessed by a default external interface (PARALLEL)
+     external(RING16 dly=2) myRegset ring_ext_regs @0x2000;  // this register set will be accessed by a RING16 external interface with 2 added delay stages 
+
+Currently allowed values of type are:
 
 **PARALLEL** – parallel data read/write interface.  
-Options: **opt=**(YES|NO|KEEP_NACK) - determines if external IO will be optimized to remove unnecessary ports based on register read/write access settings (ie, if sw read-only, no write IO are added).  For designs with hierarchical decoders attached to an external interface it is generally necessary to retain all IOs (ie opt=NO).  Default behavior for optimization is set by the  **optimize_parallel_externals** systemverilog output parameter.  The KEEP_NACK option will optimize all IO as appropriate except nack. 
+Options:   
+- **opt=**(YES|NO|KEEP_NACK, default NO) - determines if external IO will be optimized to remove unnecessary ports based on register read/write access settings (ie, if sw read-only, no write IO are added).  For designs with hierarchical decoders attached to an external interface it is generally necessary to retain all IOs (ie opt=NO).  Default behavior for optimization is set by the  **optimize_parallel_externals** [[systemverilog output parameter|Ordt-Control-Parameters#systemverilog-output-parameters]].  The KEEP_NACK option will optimize all IO as appropriate except nack.   
+- **field_data=**(YES|NO, default NO, added 180605.01) - if YES, the external interface of a register region will include separate signals for each field in the register rather than a register wide signal for read and write data.  This option only applies to external registers, not regfiles. 
+- **rep_level=**N (default 0, added 180605.01) - if non-zero, a single external interface will be generated for N levels of the register region's replicated parent regfiles.  The parent indices being accessed will be reflected as additional msbs of the address signal on the combined interface.  If parent regfiles have non-power-2 replication counts, the user is responsible for generating a nack should an invalid parent index (beyond max) be accessed.  Also note that uvmregs model output for this rdl form is not able to model replicated regfiles using uvm_mem, which can be an issue for large parent replication counts.  Example use:
+
+       regfile {
+          regfile {
+             external(PARALLEL) myReg32 extregs1[16];              // create 32 external interfaces, each with 4b address
+             external(PARALLEL rep_level=1) myReg32 extregs2[16];  // create 8 external interfaces, each with 6b address
+             external(PARALLEL rep_level=2) myReg32 extregs3[16];  // create 1 external interface with 9b address
+          } level1[4];   
+       } level2[8];   
 
 **BBV5_16** – interface to pio version 5 backbone root module supporting 16b data rings
 
 **SRAM** – simplified interface supporting only a single data width and contiguous addresses
 
 **SERIAL8** – 8 bit point to point data interface.  
-Options: dly=N - sets the number of additional delay stages that will be added to/from master.
+Options:    
+- **dly**=N - sets the number of additional delay stages that will be added to/from master.
 
 **RING8** – 8 bit ring interface.  
-Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
+Options:     
+- **dly**=N (default 0) - sets the number of additional delay stages that will be added to/from the ring master.  Note that inter-node ring delay is set by the **ring_inter_node_delay** [[systemverilog output parameter|Ordt-Control-Parameters#systemverilog-output-parameters]].
 
 **RING16** – 16 bit ring interface.  
-Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
+Options:     
+- **dly**=N (default 0) - sets the number of additional delay stages that will be added to/from the ring master.  Note that inter-node ring delay is set by the **ring_inter_node_delay** [[systemverilog output parameter|Ordt-Control-Parameters#systemverilog-output-parameters]].
 
 **RING32** – 32 bit ring interface.  
-Options: dly=N - sets the number of additional delay stages that will be added to/from ring master.
+Options:     
+- **dly**=N (default 0) - sets the number of additional delay stages that will be added to/from the ring master.  Note that inter-node ring delay is set by the **ring_inter_node_delay** [[systemverilog output parameter|Ordt-Control-Parameters#systemverilog-output-parameters]].
 
 The following table shows a comparison of external interface type features:
 [[images/ordt_ext_type_table.png]]
