@@ -218,6 +218,23 @@ Ordt adds the following rdl properties:
 The **fieldstructwidth** integer fieldstruct property is added to allow a minimum fieldstruct width to be defined. 
 
 ---
+#### hwload property added (rev 190524.01)
+
+The **hwload** field property is added to allow multiple fields to be assigned to specified constant values at the same time using a single common input signal.  Multiple **hwload** inputs can be specified by specifying an integer in parenthesis, **hwload(N)** *= value*. For example, in the following code, all fld2 values in all registers will be set to 8'h1 if the *h2l_hwload_1* input is driven high.
+
+        reg reg1_t {
+            default reset = 8'hff;  // all fields reset to 255
+            field { } fld1[8];    // fld1 not written by hwload
+            field { hwload(1) = 8'h1; } fld2[8];    // fld2 written by hwload1
+        };
+
+        regfile rf1_t {
+                reg1_t reg1;
+                reg1_t reg2 @0x10;
+                reg1_t reg3 @0x20;
+        };
+
+---
 #### maskintrbits property added
 
 The field **maskintrbits** property is added to allow an alternate interrupt field behavior when masking/enabling fields.  Specifying **maskintrbits** on an **intr** field with an **enable** or **mask** specified, will cause the enable/mask to modify the value of the field rather than just masking the output intr signal for the register.  This feature has use when capturing info that an interrupt has occurred more than once.  Note that since the field value is modified by **maskintrbits**, a halt output specified for this field will also be affected. 
