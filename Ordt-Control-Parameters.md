@@ -282,7 +282,9 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 ## C header output parameters
 **generate_memory_map** (type=boolean, default=true, added=230719.01):  If true, generate an enum containing register addresses. 
+
 **generate_bitfield** (type=boolean, default=true, added=230719.01):  If true, generate macros for extracting each register field. 
+
 **generate_explicit_functions** (type=boolean, default=false, added=230719.01):  If true, add bits.h contents inline rather then using include. 
             
 ## Model annotation commands
