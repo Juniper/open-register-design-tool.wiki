@@ -8,11 +8,13 @@ Commands below assume the alias **ordt** is created for **java -jar Ordt.jar**
 
 **Usage:**
 
-	Open Register Design Tool (version 181009.01) usage: ordt [options] <input_rdl_or_jspec_file>
+	Open Register Design Tool (version 230718.01) usage: ordt [options] <input_rdl_or_jspec_file>
 	Options:
 	   -parms <input_parms_filename>
 	       <input_parms_filename> will be used to set ordt control parameters. The -parms
 	       option may be specified multiple times to include multiple parameter files.
+	   -cheader <filename>
+       	       <filename> header file will be created containing C register definitions.
 	   -cppmod <dirname>
 	       <dirname> will be created containing C++ model output files
 	   -cppdrvmod <dirname>
