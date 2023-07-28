@@ -112,6 +112,13 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
       	include_field_hw_info = true          // include field hw characteristics 
       }
             
+      // cheader output parameters
+      output cheader {
+      	generate_memory_map = true          // generate an enum containing register addresses
+      	generate_bitfield = true            // generate macros for extracting each register field
+      	generate_explicit_functions = true  // add bits.h contents inline rather then using include
+      }   
+          
       annotate {
       	set_regset_property default uvmreg_prune = "true" components "assist_engine_1" // set default parameter on all matching register sets
       	set_reg_property cppmod_prune = "true" instances "foo.bar.*"    // set parameter on all matching registers
@@ -272,6 +279,11 @@ Ordt provides a mechanism to pass in parameters to specify various code generati
 
 ## XML output parameters
 **include_field_hw_info** (type=boolean, default=true, added=170718.01):  If true, xml output will include rdl field property info used for rtl generation. 
+
+## C header output parameters
+**generate_memory_map** (type=boolean, default=true, added=230719.01):  If true, generate an enum containing register addresses. 
+**generate_bitfield** (type=boolean, default=true, added=230719.01):  If true, generate macros for extracting each register field. 
+**generate_explicit_functions** (type=boolean, default=false, added=230719.01):  If true, add bits.h contents inline rather then using include. 
             
 ## Model annotation commands
 At times, it is helpful to be able to set design properties outside of the rdl or jsec source definition.  The annotation commands (**set_regset_propety**, **set_reg_property**, **set_fieldset_property**, set_field_property**) provide a means to modify properties on components or instances of the specified type with the specified name.  Examples... 
