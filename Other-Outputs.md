@@ -11,7 +11,12 @@ Example reglist output (with field info):
         const_fld [7:0]            mode: RO   reset: 8'hff                 ( bar.const_reg.const_fld = 8'hff )
       0x200            size: 32   fields: 1    bits: 32   ext  blabla_r1
         field32                    mode: RW   reset:                       ( blabla_r1.field32 )
+ 
+### C header register info
+
+Specifying the **-cheader** option on the command line will generate a C \.h file containing register address and field access macro definitions.  Note that the generated register/field listing is completely unrolled including replicated registers/register sets, so output can be quite large.  Several ordt control parameters effect the output listing:
+  * [[C header output control parameters|Ordt-Control-Parameters#c-header-output-parameters]]  
 
 ### Other outputs
 
-Outputs to generate verilog, rtl, ralf, and json also exist in various states of completeness/usefulness.
+Outputs to generate legacy verilog, ralf, and json also exist in various states of completeness/usefulness.
